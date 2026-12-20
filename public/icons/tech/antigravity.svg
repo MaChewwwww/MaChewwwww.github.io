@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img" aria-label="Google Antigravity">
+  <defs>
+    <linearGradient id="agyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4285F4"/>
+      <stop offset="38%" stop-color="#EA4335"/>
+      <stop offset="72%" stop-color="#FBBC04"/>
+      <stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 3L20 19.5H16.2L14.3 15.2H9.7L7.8 19.5H4L12 3ZM12 8.2L10.7 12.2H13.3L12 8.2Z" fill="url(#agyGrad)"/>
+  <ellipse cx="12" cy="15.5" rx="9" ry="2.6" stroke="#4285F4" stroke-opacity="0.55" stroke-width="1.2" transform="rotate(-12 12 15.5)"/>
+</svg>

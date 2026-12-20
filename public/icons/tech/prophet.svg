@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img" aria-label="Prophet">
+  <path d="M3 17.5C6.5 17.5 7.5 12 11 11.5C14.5 11 15.5 7 21 5.5" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 11.5C15 10.2 17.5 7.8 21 5.5V10.5C17.5 12 15 13 12 13.5Z" fill="#60A5FA" fill-opacity="0.28"/>
+  <circle cx="11" cy="11.5" r="2" fill="#2563EB"/>
+  <circle cx="20.5" cy="5.7" r="1.8" fill="#60A5FA"/>
+</svg>

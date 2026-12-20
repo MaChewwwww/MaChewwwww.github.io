@@ -1,30 +1,72 @@
-﻿<!doctype html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-  <!-- Inline SVG favicon to avoid external fetch issues on GitHub Pages -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'><defs><linearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%231E293B'/><stop offset='50%25' style='stop-color:%233B82F6'/><stop offset='100%25' style='stop-color:%238B5CF6'/></linearGradient><linearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2360A5FA'/><stop offset='100%25' style='stop-color:%23A78BFA'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23bg)'/><path d='M8 24V8H12L16 16L20 8H24V24H20V14L16 22L12 14V24H8Z' fill='white' fill-opacity='0.95'/><circle cx='24' cy='8' r='2' fill='url(%23accent)'/></svg>" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'><defs><linearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%231E293B'/><stop offset='50%25' style='stop-color:%233B82F6'/><stop offset='100%25' style='stop-color:%238B5CF6'/></linearGradient><linearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%2360A5FA'/><stop offset='100%25' style='stop-color:%23A78BFA'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23bg)'/><path d='M8 24V8H12L16 16L20 8H24V24H20V14L16 22L12 14V24H8Z' fill='white' fill-opacity='0.95'/><circle cx='24' cy='8' r='2' fill='url(%23accent)'/></svg>" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="MaChew's Portfolio - Full Stack Developer specializing in React, TypeScript, and modern web technologies" />
-    <meta name="keywords" content="portfolio, full stack developer, react, typescript, web development, machew" />
+    <meta
+      name="description"
+      content="John Mathew Parocha (MaChew) — Full-Stack Developer & Software Engineer architecting scalable backend systems, AI-driven platforms, and modern web applications."
+    />
+    <meta
+      name="keywords"
+      content="John Mathew Parocha, MaChew, portfolio, software engineer, full-stack developer, backend, Next.js, FastAPI, Python, React, TypeScript"
+    />
     <meta name="author" content="John Mathew Parocha (MaChew)" />
-    
-    <!-- Open Graph tags for social media -->
-    <meta property="og:title" content="MaChew's Portfolio" />
-    <meta property="og:description" content="Full Stack Developer specializing in React, TypeScript, and modern web technologies" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="John Mathew Parocha — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-Stack Developer & Software Engineer specializing in scalable backends, AI-integrated systems, and modern web architectures."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://machewwwww.github.io/" />
-    
-    <!-- Twitter Card tags -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="MaChew's Portfolio" />
-    <meta name="twitter:description" content="Full Stack Developer specializing in React, TypeScript, and modern web technologies" />
-    
-    <title>MaChew's Portfolio</title>
+    <meta property="og:image" content="./Formal_Picture_BG.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="John Mathew Parocha — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack Developer & Software Engineer specializing in scalable backends, AI-integrated systems, and modern web architectures."
+    />
+    <meta name="twitter:image" content="./Formal_Picture_BG.png" />
+
+    <!-- Minimalist Monochrome Monogram Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'><rect width='32' height='32' rx='8' fill='%2309090B'/><rect x='0.75' y='0.75' width='30.5' height='30.5' rx='7.25' stroke='%2327272A' stroke-width='1.5'/><path d='M8.5 23V9H11.8L16 16.4L20.2 9H23.5V23H20.4V14.4L16.9 20.6H15.1L11.6 14.4V23H8.5Z' fill='%23FAFAFA'/></svg>"
+    />
+
+    <!-- Typography: Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Pre-paint theme initialization to prevent FOUC -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var theme = stored === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.remove('dark', 'light');
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+
+    <title>John Mathew Parocha — Software Engineer</title>
   </head>
   <body>
     <div id="root"></div>
-  <script type="module" src="./src/main.tsx"></script>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

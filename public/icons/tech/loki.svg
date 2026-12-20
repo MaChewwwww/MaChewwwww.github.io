@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" role="img" aria-label="Grafana Loki">
+  <rect x="3" y="4" width="4" height="16" rx="1.2" fill="#F59E0B"/>
+  <rect x="8.5" y="7" width="4" height="13" rx="1.2" fill="#F97316"/>
+  <rect x="14" y="10" width="4" height="10" rx="1.2" fill="#EA580C"/>
+  <rect x="19" y="14" width="2.5" height="6" rx="1" fill="#DC2626"/>
+</svg>
