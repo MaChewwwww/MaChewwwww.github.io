@@ -59,7 +59,12 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 pointer-events-none">
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 pointer-events-none"
+    >
       <div className="mx-auto max-w-6xl">
         <nav
           aria-label="Primary navigation"
@@ -80,13 +85,13 @@ export const Navbar: React.FC = () => {
           <a
             href="#"
             onClick={scrollToTop}
-            className="group flex items-center gap-2.5 rounded-xl pr-2 focus:outline-none"
+            className="group flex shrink-0 items-center gap-2.5 rounded-xl pr-2 focus:outline-none"
           >
-            <div className="relative">
+            <div className="relative shrink-0">
               <img
                 src={assetUrl(profileData.studioImage)}
                 alt={profileData.name}
-                className="h-8 w-8 rounded-full border border-border-strong object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                className="h-8 w-8 shrink-0 rounded-full border border-border-strong object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
               <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-emerald-500" />
             </div>
@@ -94,14 +99,14 @@ export const Navbar: React.FC = () => {
               <span className="font-display text-sm font-semibold tracking-tight text-ink">
                 MaChew
               </span>
-              <span className="font-mono text-[11px] font-medium text-ink-secondary hidden sm:inline">
+              <span className="hidden font-mono text-[11px] font-medium text-ink-secondary lg:inline">
                 @MaChewwwww
               </span>
             </div>
           </a>
 
           {/* Desktop Dock Links */}
-          <ul className="hidden md:flex items-center gap-1 rounded-xl border border-border-hairline bg-surface-subtle/75 p-1">
+          <ul className="hidden md:flex items-center gap-0.5 lg:gap-1 rounded-xl border border-border-hairline bg-surface-subtle/75 p-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               return (
@@ -110,7 +115,7 @@ export const Navbar: React.FC = () => {
                     href={`#${item.id}`}
                     onClick={() => setActiveSection(item.id)}
                     className={cn(
-                      'relative inline-flex items-center rounded-lg px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors',
+                      'relative inline-flex items-center whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-medium tracking-wide transition-colors lg:px-3.5',
                       isActive
                         ? 'text-canvas'
                         : 'text-ink-secondary hover:text-ink'
@@ -131,12 +136,12 @@ export const Navbar: React.FC = () => {
           </ul>
 
           {/* Right Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={assetUrl(profileData.resumeUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-border-strong/70 bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink transition-all duration-200 hover:bg-ink hover:text-canvas"
+              className="hidden shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-border-strong/70 bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink transition-all duration-200 hover:bg-ink hover:text-canvas sm:inline-flex"
             >
               <span>Download CV</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -227,6 +232,6 @@ export const Navbar: React.FC = () => {
           )}
         </AnimatePresence>
       </div>
-    </header>
+    </motion.header>
   );
 };

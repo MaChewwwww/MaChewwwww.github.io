@@ -74,20 +74,20 @@ export const AboutSection: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7"
           >
-            <SpotlightCard className="h-full p-6 sm:p-8">
+            <SpotlightCard className="h-full p-5 sm:p-8">
               {/* Identity Header */}
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-border-hairline pb-6 sm:flex-nowrap">
+              <div className="mb-7 flex flex-col items-start justify-between gap-4 border-b border-border-hairline pb-6 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-4 min-w-0">
                   <img
                     src={assetUrl(profileData.studioImage)}
                     alt={`${profileData.name} studio headshot`}
-                    className="h-16 w-16 shrink-0 rounded-2xl border border-border-strong object-cover object-top shadow-sm"
+                    className="h-14 w-14 shrink-0 rounded-2xl border border-border-strong object-cover object-top shadow-sm sm:h-16 sm:w-16"
                   />
                   <div className="min-w-0">
                     <h3 className="font-display text-lg font-semibold tracking-tight text-ink">
                       My Journey
                     </h3>
-                    <p className="truncate text-sm text-ink-secondary">
+                    <p className="text-xs text-ink-secondary sm:text-sm">
                       {profileData.education.institution}
                     </p>
                     <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
@@ -102,21 +102,29 @@ export const AboutSection: React.FC = () => {
               </div>
 
               {/* Structured 3-Chapter Timeline */}
-              <div className="relative space-y-6 before:absolute before:top-3 before:bottom-3 before:left-[17px] before:w-px before:bg-border-hairline">
+              <div className="relative space-y-5 before:absolute before:top-3 before:bottom-3 before:left-[17px] before:w-px before:bg-border-hairline sm:space-y-6">
                 {profileData.journeyChapters.map((chapter, idx) => {
                   const Icon = CHAPTER_ICONS[idx] ?? Code2;
                   const isFreelance = idx === 2;
                   return (
-                    <div
+                    <motion.div
                       key={chapter.step}
-                      className="group/chap relative flex items-start gap-4"
+                      initial={{ opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      className="group/chap relative flex items-start gap-3.5 sm:gap-4"
                     >
                       {/* Timeline Node */}
                       <div
                         className={
                           isFreelance
                             ? 'relative z-10 mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-ink text-canvas shadow-sm transition-transform duration-200 group-hover/chap:scale-105'
-                            : 'relative z-10 mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-strong/70 bg-surface-subtle text-ink transition-all duration-200 group-hover/chap:border-ink group-hover/chap:bg-ink group-hover/chap:text-canvas'
+                            : 'relative z-10 mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-strong/70 bg-surface-subtle text-ink transition-[transform,border-color,background-color,color] duration-200 group-hover/chap:border-ink group-hover/chap:bg-ink group-hover/chap:text-canvas'
                         }
                       >
                         <Icon className="h-4 w-4" />
@@ -131,7 +139,7 @@ export const AboutSection: React.FC = () => {
                           {chapter.summary}
                         </p>
                       </div>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -167,8 +175,16 @@ export const AboutSection: React.FC = () => {
                   {profileData.principles.map((principle, idx) => {
                     const Icon = PRINCIPLE_ICONS[principle.id];
                     return (
-                      <div
+                      <motion.div
                         key={principle.id}
+                        initial={{ opacity: 0, x: 10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.25 }}
+                        transition={{
+                          duration: 0.38,
+                          delay: idx * 0.07,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         className="group flex items-start gap-3.5 py-4 first:pt-0 last:pb-0 transition-transform duration-200 hover:translate-x-1"
                       >
                         <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white transition-transform duration-200 group-hover:scale-105 dark:border-black/12 dark:bg-[#18181b] dark:text-[#f7f7f5]">
@@ -187,14 +203,14 @@ export const AboutSection: React.FC = () => {
                             {principle.description}
                           </p>
                         </div>
-                      </div>
+                      </motion.div>
                     );
                   })}
                 </div>
               </div>
 
               {/* Compact Bottom Focus Strip */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/12 pt-4 font-mono text-[10px] uppercase tracking-wider opacity-70 dark:border-black/10">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-t border-white/12 pt-4 font-mono text-[10px] uppercase tracking-wider opacity-70 sm:justify-between dark:border-black/10">
                 <span>Core Focus</span>
                 <span>Software Engineering | Consultation</span>
               </div>
@@ -210,8 +226,8 @@ export const AboutSection: React.FC = () => {
           transition={{ duration: 0.45, delay: 0.12 }}
           className="mt-6"
         >
-          <SpotlightCard className="p-6 sm:p-8">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-5">
+          <SpotlightCard className="p-5 sm:p-8">
+            <div className="mb-6 flex flex-col items-center justify-between gap-3 border-b border-border-hairline pb-5 text-center sm:flex-row sm:text-left">
               <div>
                 <h3 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">
                   Methodologies & Engineering Practices
@@ -220,18 +236,26 @@ export const AboutSection: React.FC = () => {
                   How I architect, ship, verify, and scale software from spec to deployment.
                 </p>
               </div>
-              <span className="rounded-full border border-border-hairline bg-surface-subtle px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
+              <span className="shrink-0 rounded-full border border-border-hairline bg-surface-subtle px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
                 {profileData.methodologies.length} Disciplines
               </span>
             </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {profileData.methodologies.map((group) => {
+              {profileData.methodologies.map((group, idx) => {
                 const Icon = METHODOLOGY_ICONS[group.id];
                 return (
-                  <div
+                  <motion.div
                     key={group.id}
-                    className="group/meth flex flex-col justify-between rounded-2xl border border-border-hairline bg-surface-subtle/55 p-5 transition-all duration-200 hover:border-border-strong hover:bg-surface-subtle/90"
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.38,
+                      delay: idx * 0.06,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group/meth flex flex-col justify-between rounded-2xl border border-border-hairline bg-surface-subtle/55 p-5 transition-[border-color,background-color] duration-200 hover:border-border-strong hover:bg-surface-subtle/90"
                   >
                     <div>
                       <div className="mb-3 flex items-start justify-between gap-3">
@@ -264,7 +288,7 @@ export const AboutSection: React.FC = () => {
                         ))}
                       </div>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

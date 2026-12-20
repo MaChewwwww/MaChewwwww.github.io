@@ -48,10 +48,22 @@ export const InteractivePortraitCard: React.FC<InteractivePortraitCardProps> = (
 
   return (
     <div className="relative w-full [perspective:1100px]">
-      {/* Subtle neutral studio halo behind frame */}
+      {/* Subtle neutral studio halo behind frame (pure radial gradient — zero blur filter cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-3 rounded-[2rem] bg-white/40 blur-2xl dark:bg-white/[0.06]"
+        className="pointer-events-none absolute -inset-4 rounded-[2rem] dark:hidden"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(255,255,255,0.55) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-4 hidden rounded-[2rem] dark:block"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 70%)',
+        }}
       />
 
       <motion.div
@@ -105,8 +117,9 @@ export const InteractivePortraitCard: React.FC<InteractivePortraitCardProps> = (
         <motion.img
           src={assetUrl(imageSrc)}
           alt={`${name} formal studio portrait`}
+          decoding="async"
           style={{ x: imageTranslateX, y: imageTranslateY }}
-          className="absolute inset-x-0 bottom-0 mx-auto h-[93%] w-full object-contain object-bottom drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          className="absolute inset-x-0 bottom-0 mx-auto h-[93%] w-full object-contain object-bottom will-change-transform drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)]"
         />
       </motion.div>
     </div>

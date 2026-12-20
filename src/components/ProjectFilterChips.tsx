@@ -221,9 +221,15 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+    >
       {/* Custom Tactile Filter Dock */}
-      <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-border-hairline bg-surface p-2 shadow-xs sm:gap-2.5 sm:p-2.5">
+      <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-border-hairline bg-surface p-2 shadow-xs sm:justify-start sm:gap-2.5 sm:p-2.5">
         {/* All Chip — Crisp Inverted Monochrome Pill */}
         <motion.button
           type="button"
@@ -233,7 +239,7 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
           whileTap={{ scale: 0.97 }}
           transition={{ type: 'spring', stiffness: 500, damping: 32 }}
           className={cn(
-            'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 cursor-pointer select-none sm:text-[13px]',
+            'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-colors duration-200 cursor-pointer select-none sm:text-[13px]',
             isAllActive
               ? 'border-ink bg-ink text-canvas shadow-xs'
               : 'border-border-hairline bg-surface-subtle/75 text-ink-secondary hover:border-border-strong hover:bg-surface hover:text-ink'
@@ -259,7 +265,7 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
         />
 
         {/* Origin Axis Chips */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
           {ORIGIN_CATEGORIES.map(renderChip)}
         </div>
 
@@ -269,7 +275,7 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
         />
 
         {/* Deployment Status Axis Chips */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
           {STATUS_CATEGORIES.map(renderChip)}
         </div>
       </div>
@@ -285,13 +291,13 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: -6, scale: 0.96 }}
             transition={{ duration: 0.16 }}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong/75 bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-canvas cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong/75 bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink shadow-xs transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-canvas active:scale-95 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span>Reset</span>
           </motion.button>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 };

@@ -122,7 +122,7 @@ export const ContactFooter: React.FC = () => {
             />
 
             {/* Top Header Bar: Section Index Badge + Dash Left + Live Availability Right */}
-            <div className="relative flex flex-wrap items-center justify-between gap-4 border-b border-white/12 pb-6 dark:border-black/10">
+            <div className="relative flex flex-wrap items-center justify-center gap-4 border-b border-white/12 pb-6 sm:justify-between dark:border-black/10">
               <div className="inline-flex items-center gap-2.5">
                 <span className="inline-flex w-fit items-center overflow-hidden rounded-full border border-white/20 font-mono text-[11px] uppercase tracking-[0.14em] dark:border-black/20">
                   <span className="bg-white px-2.5 py-1 font-semibold text-[#141417] dark:bg-[#141417] dark:text-[#f7f7f5]">
@@ -149,8 +149,8 @@ export const ContactFooter: React.FC = () => {
 
             {/* Main 2-Column Content: Pitch & Capabilities Left + Direct Channel Panel Right */}
             <div className="relative grid grid-cols-1 gap-8 pt-8 lg:grid-cols-12 lg:items-center">
-              <div className="space-y-5 lg:col-span-7">
-                <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+              <div className="flex flex-col items-center space-y-5 text-center lg:col-span-7 lg:items-start lg:text-left">
+                <h2 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
                   Let&apos;s build something reliable together.
                 </h2>
 
@@ -160,25 +160,39 @@ export const ContactFooter: React.FC = () => {
                   any platform below.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  {ENGAGEMENT_TAGS.map((tag) => {
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1 lg:justify-start">
+                  {ENGAGEMENT_TAGS.map((tag, idx) => {
                     const Icon = tag.icon;
                     return (
-                      <span
+                      <motion.span
                         key={tag.label}
+                        initial={{ opacity: 0, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{
+                          duration: 0.35,
+                          delay: idx * 0.06,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-white/14 bg-white/[0.06] px-3 py-1.5 text-xs font-medium opacity-90 dark:border-black/12 dark:bg-black/[0.045]"
                       >
                         <Icon className="h-3.5 w-3.5 opacity-70" />
                         <span>{tag.label}</span>
-                      </span>
+                      </motion.span>
                     );
                   })}
                 </div>
               </div>
 
               {/* Elevated Direct Channel Action Panel */}
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-white/14 bg-white/[0.05] p-5 backdrop-blur-xs dark:border-black/10 dark:bg-black/[0.04]">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="mx-auto w-full max-w-md lg:col-span-5 lg:mx-0 lg:max-w-none"
+              >
+                <div className="rounded-2xl border border-white/14 bg-white/[0.05] p-5 dark:border-black/10 dark:bg-black/[0.04]">
                   <div className="mb-4 flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] opacity-70">
                       <Send className="h-3 w-3" />
@@ -195,7 +209,7 @@ export const ContactFooter: React.FC = () => {
                       href={gmailComposeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f7f7f5] px-5 py-3 text-sm font-semibold text-[#141417] shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:opacity-92 dark:bg-[#141417] dark:text-[#f7f7f5]"
+                      className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#f7f7f5] px-5 py-3 text-sm font-semibold text-[#141417] shadow-md transition-[transform,opacity] duration-200 hover:-translate-y-0.5 hover:opacity-92 active:scale-[0.98] dark:bg-[#141417] dark:text-[#f7f7f5]"
                     >
                       <Mail className="h-4 w-4" />
                       <span>Send an Email</span>
@@ -205,7 +219,7 @@ export const ContactFooter: React.FC = () => {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex w-full items-center justify-between gap-2.5 rounded-xl border border-white/18 bg-white/[0.06] px-4 py-3 font-mono text-xs transition-colors hover:bg-white/[0.12] cursor-pointer dark:border-black/14 dark:bg-black/[0.045] dark:hover:bg-black/[0.09]"
+                      className="inline-flex w-full items-center justify-between gap-2.5 rounded-xl border border-white/18 bg-white/[0.06] px-4 py-3 font-mono text-xs transition-colors hover:bg-white/[0.12] active:scale-[0.99] cursor-pointer dark:border-black/14 dark:bg-black/[0.045] dark:hover:bg-black/[0.09]"
                     >
                       {copied ? (
                         <>
@@ -227,19 +241,19 @@ export const ContactFooter: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Bottom Social Links & CV Strip */}
-            <div className="relative mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-6 dark:border-black/10">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="relative mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-6 lg:flex-row dark:border-black/10">
+              <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
                 {SOCIAL_ITEMS.map((social) => (
                   <a
                     key={social.label}
                     href={profileData.social[social.key]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#141417] dark:border-black/12 dark:bg-black/[0.05] dark:hover:bg-[#141417] dark:hover:text-[#f7f7f5]"
+                    className="group inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.07] px-3.5 py-2 text-xs font-medium transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#141417] active:scale-95 dark:border-black/12 dark:bg-black/[0.05] dark:hover:bg-[#141417] dark:hover:text-[#f7f7f5]"
                   >
                     {social.icon}
                     <span>{social.label}</span>
@@ -252,7 +266,7 @@ export const ContactFooter: React.FC = () => {
                 href={assetUrl(profileData.resumeUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/[0.07] px-3.5 py-2 font-mono text-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#141417] dark:border-black/15 dark:bg-black/[0.05] dark:hover:bg-[#141417] dark:hover:text-[#f7f7f5]"
+                className="group inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/[0.07] px-3.5 py-2 font-mono text-xs transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#141417] active:scale-95 dark:border-black/15 dark:bg-black/[0.05] dark:hover:bg-[#141417] dark:hover:text-[#f7f7f5]"
               >
                 <FileText className="h-3.5 w-3.5 opacity-75" />
                 <span>PAROCHA-CV_v2.pdf</span>
@@ -263,7 +277,7 @@ export const ContactFooter: React.FC = () => {
         </motion.div>
 
         {/* Minimal Copyright Bottom Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 text-xs text-ink-muted sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 text-center text-xs text-ink-muted sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} John Mathew C. Parocha. All rights reserved.</p>
           <p className="font-mono text-[11px]">
             Crafted with care in the Philippines

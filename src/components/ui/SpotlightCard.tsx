@@ -10,7 +10,7 @@ interface SpotlightCardProps extends React.HTMLAttributes<HTMLDivElement> {
 /**
  * Custom architectural card primitive featuring a crisp top inner bevel highlight,
  * corner reticle on hover, and a pure studio-light specular spotlight that tracks
- * the cursor across matte graphite & crisp paper surfaces.
+ * the cursor across matte graphite & crisp paper surfaces without backdrop-blur lag.
  */
 export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
@@ -36,11 +36,11 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       className={cn(
-        'group/spot relative overflow-hidden rounded-2xl border transition-all duration-300',
+        'group/spot relative overflow-hidden rounded-2xl border transition-[border-color,box-shadow,transform] duration-300',
         variant === 'default' &&
-          'border-border-hairline bg-surface/92 shadow-sm shadow-black/[0.04] backdrop-blur-md dark:shadow-black/25',
+          'border-border-hairline bg-surface shadow-sm shadow-black/[0.04] dark:shadow-black/25',
         variant === 'subtle' &&
-          'border-border-hairline bg-surface-subtle/85 backdrop-blur-md',
+          'border-border-hairline bg-surface-subtle/90',
         variant === 'contrast' &&
           'border-zinc-300/80 bg-[#f4f4f0] text-[#141417] shadow-lg shadow-black/15 dark:border-white/20 dark:bg-[#ecece7] dark:text-[#141417]',
         interactive &&
@@ -56,11 +56,11 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
         className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/45 to-transparent opacity-65 transition-opacity duration-300 group-hover/spot:opacity-100 dark:via-white/25"
       />
 
-      {/* Pure studio-light cursor spotlight wash */}
+      {/* Pure studio-light cursor spotlight wash (desktop pointer only) */}
       {interactive && variant !== 'contrast' && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
+          className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-300 sm:block group-hover/spot:opacity-100"
           style={{
             background:
               'radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spotlight-surface), transparent 65%)',

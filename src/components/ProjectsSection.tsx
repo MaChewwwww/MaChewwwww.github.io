@@ -80,52 +80,62 @@ export const ProjectsSection: React.FC = () => {
           />
         </div>
 
-        {/* Project Grid or Graceful Empty State */}
-        {filteredProjects.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface/80 px-6 py-16 text-center"
-          >
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-canvas">
-              <FolderOpen className="h-5 w-5" />
-            </div>
-            <h3 className="font-display text-base font-semibold text-ink">
-              No projects match this filter combination
-            </h3>
-            <p className="mt-1.5 max-w-sm text-sm text-ink-secondary">
-              No single project belongs to all of{' '}
-              <span className="font-medium text-ink">
-                {selectedCategories.join(' + ')}
-              </span>{' '}
-              simultaneously.
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-canvas transition-opacity hover:opacity-90 cursor-pointer"
+        {/* Project Grid or Graceful Empty State (GPU-composited transitions, zero layout thrash) */}
+        <AnimatePresence mode="wait">
+          {filteredProjects.length === 0 ? (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-16 text-center"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>Show all {projectsData.length} projects</span>
-            </button>
-          </motion.div>
-        ) : (
-          <motion.div
-            layout
-            className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-          >
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => {
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-canvas">
+                <FolderOpen className="h-5 w-5" />
+              </div>
+              <h3 className="font-display text-base font-semibold text-ink">
+                No projects match this filter combination
+              </h3>
+              <p className="mt-1.5 max-w-sm text-sm text-ink-secondary">
+                No single project belongs to all of{' '}
+                <span className="font-medium text-ink">
+                  {selectedCategories.join(' + ')}
+                </span>{' '}
+                simultaneously.
+              </p>
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-xs font-semibold text-canvas transition-opacity hover:opacity-90 active:scale-95 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Show all {projectsData.length} projects</span>
+              </button>
+            </motion.div>
+          ) : (
+            <motion.div
+              key={selectedCategories.join('|') || 'all'}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {filteredProjects.map((project, idx) => {
                 const coverImage = project.images[0];
 
                 return (
                   <motion.article
                     key={project.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96, y: 8 }}
-                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.08 }}
+                    transition={{
+                      duration: 0.34,
+                      delay: Math.min((idx % 3) * 0.05, 0.12),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     onClick={() => setActiveProject(project)}
                     role="button"
                     tabIndex={0}
@@ -135,7 +145,7 @@ export const ProjectsSection: React.FC = () => {
                         setActiveProject(project);
                       }
                     }}
-                    className="group h-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/50 rounded-2xl"
+                    className="group h-full cursor-pointer rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/50"
                   >
                     <SpotlightCard className="flex h-full flex-col transition-transform duration-300 group-hover:-translate-y-1">
                       {/* Custom Architectural Chrome Header Strip */}
@@ -158,7 +168,8 @@ export const ProjectsSection: React.FC = () => {
                             src={assetUrl(coverImage)}
                             alt={`${project.name} preview`}
                             loading="lazy"
-                            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            decoding="async"
+                            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.04]"
                           />
                         ) : (
                           <div className="relative flex h-full w-full flex-col items-center justify-center bg-studio-portrait p-6 text-center">
@@ -166,7 +177,7 @@ export const ProjectsSection: React.FC = () => {
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-0 bg-architectural-dots opacity-80"
                             />
-                            <div className="relative z-10 flex items-center gap-2 rounded-xl border border-border-strong bg-surface/90 px-3.5 py-2 text-ink backdrop-blur-sm">
+                            <div className="relative z-10 flex items-center gap-2 rounded-xl border border-border-strong bg-surface/90 px-3.5 py-2 text-ink">
                               <ShieldCheck className="h-4 w-4" />
                               <Cpu className="h-4 w-4" />
                             </div>
@@ -179,9 +190,9 @@ export const ProjectsSection: React.FC = () => {
                         {/* Hover Eye Affordance Overlay */}
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/30 opacity-0 backdrop-blur-[1.5px] transition-opacity duration-250 group-hover:opacity-100"
+                          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                         >
-                          <span className="inline-flex h-10 w-10 scale-90 items-center justify-center rounded-full border border-white/25 bg-[#141417]/80 text-white shadow-lg transition-transform duration-250 group-hover:scale-100">
+                          <span className="inline-flex h-10 w-10 scale-90 items-center justify-center rounded-full border border-white/25 bg-[#141417]/85 text-white shadow-lg transition-transform duration-200 group-hover:scale-100">
                             <Eye className="h-4 w-4" />
                           </span>
                         </div>
@@ -220,9 +231,9 @@ export const ProjectsSection: React.FC = () => {
                   </motion.article>
                 );
               })}
-            </AnimatePresence>
-          </motion.div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Case Study Detail Modal */}

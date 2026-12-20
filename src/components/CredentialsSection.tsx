@@ -115,11 +115,17 @@ export const CredentialsSection: React.FC = () => {
         />
 
         {/* Crisp Monochrome Segmented Tab Dock */}
-        <div className="mb-10 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto hide-scrollbar">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10 -mx-4 flex justify-start overflow-x-auto px-4 hide-scrollbar sm:mx-0 sm:px-0"
+        >
           <div
             role="tablist"
             aria-label="Credentials categories"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-border-hairline bg-surface p-1.5 shadow-xs"
+            className="mx-auto inline-flex items-center gap-1.5 rounded-2xl border border-border-hairline bg-surface p-1.5 shadow-xs lg:mx-0"
           >
             {tabs.map((tab) => {
               const Icon = tab.icon;
@@ -159,7 +165,7 @@ export const CredentialsSection: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Tab Views */}
         <AnimatePresence mode="wait">
@@ -255,15 +261,23 @@ export const CredentialsSection: React.FC = () => {
                   </div>
 
                   <ul className="space-y-3">
-                    {academicOverview.otherCredentials.map((item) => {
+                    {academicOverview.otherCredentials.map((item, idx) => {
                       const style = OTHER_CREDENTIAL_STYLES[item.kind];
                       const Icon = style.icon;
                       const isDiamond = item.kind === 'diamond';
                       return (
-                        <li
+                        <motion.li
                           key={item.title}
+                          initial={{ opacity: 0, y: 10 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{
+                            duration: 0.35,
+                            delay: idx * 0.05,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
                           className={cn(
-                            'flex items-start gap-3 rounded-xl border px-3.5 py-3 text-xs font-medium leading-relaxed sm:text-[13px]',
+                            'flex items-start gap-3 rounded-xl border px-3.5 py-3 text-xs font-medium leading-relaxed transition-transform duration-200 hover:-translate-y-0.5 sm:text-[13px]',
                             isDiamond && 'py-3.5',
                             style.cardClass
                           )}
@@ -316,7 +330,7 @@ export const CredentialsSection: React.FC = () => {
                               </p>
                             )}
                           </div>
-                        </li>
+                        </motion.li>
                       );
                     })}
                   </ul>
@@ -334,8 +348,19 @@ export const CredentialsSection: React.FC = () => {
               transition={{ duration: 0.22 }}
               className="space-y-5"
             >
-              {certificateData.map((provider) => (
-                <SpotlightCard key={provider.provider} className="p-6 sm:p-7">
+              {certificateData.map((provider, providerIdx) => (
+                <motion.div
+                  key={provider.provider}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: providerIdx * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                >
+                  <SpotlightCard className="p-5 sm:p-7">
                   <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border-hairline pb-4">
                     <div>
                       <h3 className="font-display text-base font-semibold tracking-tight text-ink sm:text-lg">
@@ -374,6 +399,7 @@ export const CredentialsSection: React.FC = () => {
                     ))}
                   </ul>
                 </SpotlightCard>
+                </motion.div>
               ))}
             </motion.div>
           )}

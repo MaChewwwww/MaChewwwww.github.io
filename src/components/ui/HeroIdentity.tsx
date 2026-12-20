@@ -139,7 +139,7 @@ export const HeroIdentity: React.FC<HeroIdentityProps> = ({ name, role }) => {
       <motion.h1
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
         aria-label={name}
-        className="select-none font-display text-[2.25rem] font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-[2.85rem] lg:whitespace-nowrap lg:text-[2.9rem] xl:text-[3.35rem]"
+        className="select-none text-center font-display text-[2.15rem] font-extrabold leading-[1.08] tracking-[-0.04em] sm:text-[2.85rem] lg:whitespace-nowrap lg:text-left lg:text-[2.9rem] xl:text-[3.35rem]"
       >
         {words.map((word, wordIdx) => (
           <React.Fragment key={`${word}-${wordIdx}`}>
@@ -177,7 +177,7 @@ export const HeroIdentity: React.FC<HeroIdentityProps> = ({ name, role }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
         onMouseEnter={runDecode}
-        className="group/role flex flex-wrap items-center gap-3"
+        className="group/role flex flex-wrap items-center justify-center gap-3 lg:justify-start"
       >
         <div className="relative inline-flex items-center overflow-hidden rounded-xl border border-border-strong/75 bg-surface px-4 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.08)] transition-all duration-200 group-hover/role:-translate-y-0.5 group-hover/role:shadow-[0_5px_0_0_rgba(0,0,0,0.12)] dark:shadow-[0_3px_0_0_rgba(0,0,0,0.45)] dark:group-hover/role:shadow-[0_5px_0_0_rgba(0,0,0,0.55)]">
           {/* Top specular edge */}
@@ -191,13 +191,13 @@ export const HeroIdentity: React.FC<HeroIdentityProps> = ({ name, role }) => {
           </span>
         </div>
 
-        {/* Expanding Architectural Hairline */}
+        {/* Expanding Architectural Hairline (desktop left-aligned lockup) */}
         <motion.span
           aria-hidden="true"
           initial={{ scaleX: 0, opacity: 0 }}
           animate={{ scaleX: 1, opacity: 1 }}
           transition={{ duration: 0.65, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden h-px flex-1 origin-left bg-gradient-to-r from-border-strong via-border-hairline to-transparent sm:block max-w-[160px]"
+          className="hidden h-px flex-1 origin-left bg-gradient-to-r from-border-strong via-border-hairline to-transparent lg:block max-w-[160px]"
         />
       </motion.div>
     </div>

@@ -50,11 +50,17 @@ export const TechStackSection: React.FC = () => {
         />
 
         {/* Crisp Inverted Monochrome Segmented Tab Dock */}
-        <div className="mb-10 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto hide-scrollbar">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="mb-10 -mx-4 flex justify-start overflow-x-auto px-4 hide-scrollbar sm:mx-0 sm:px-0 lg:justify-start"
+        >
           <div
             role="tablist"
             aria-label="Tech stack categories"
-            className="inline-flex items-center gap-1 rounded-2xl border border-border-hairline bg-surface p-1.5 shadow-xs"
+            className="mx-auto inline-flex items-center gap-1 rounded-2xl border border-border-hairline bg-surface p-1.5 shadow-xs lg:mx-0"
           >
             {filterOptions.map((option) => {
               const isActive = activeCategory === option.id;
@@ -94,67 +100,79 @@ export const TechStackSection: React.FC = () => {
               );
             })}
           </div>
-        </div>
+        </motion.div>
 
         {/* Visual Logo Matrix inside Architectural Spotlight Containers */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-6"
           >
             {visibleCategories.map((category, categoryIdx) => (
-              <SpotlightCard key={category.id} className="p-5 sm:p-6">
-                <div className="mb-4 flex items-center justify-between border-b border-border-hairline pb-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="rounded-md bg-ink px-2 py-0.5 font-mono text-[10px] font-semibold text-canvas">
-                      {String(categoryIdx + 1).padStart(2, '0')}
+              <motion.div
+                key={category.id}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.38,
+                  delay: Math.min(categoryIdx * 0.04, 0.16),
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                <SpotlightCard className="p-4 sm:p-6">
+                  <div className="mb-4 flex items-center justify-between border-b border-border-hairline pb-3">
+                    <div className="flex items-center gap-2.5">
+                      <span className="rounded-md bg-ink px-2 py-0.5 font-mono text-[10px] font-semibold text-canvas">
+                        {String(categoryIdx + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
+                        {category.label}
+                      </h3>
+                    </div>
+                    <span className="font-mono text-[11px] text-ink-muted tabular-nums">
+                      {category.items.length} tools
                     </span>
-                    <h3 className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
-                      {category.label}
-                    </h3>
                   </div>
-                  <span className="font-mono text-[11px] text-ink-muted tabular-nums">
-                    {category.items.length} tools
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                  {category.items.map((tech) => {
-                    const logo = getTechLogo(tech);
-                    return (
-                      <div
-                        key={tech}
-                        className="group/tile flex items-center gap-2.5 rounded-xl border border-border-hairline bg-surface-subtle/75 px-2.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30"
-                      >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline bg-surface p-1.5 transition-transform duration-200 group-hover/tile:scale-105">
-                          {logo ? (
-                            <img
-                              src={logo.src}
-                              alt={`${tech} logo`}
-                              loading="lazy"
-                              className={cn(
-                                'h-full w-full object-contain',
-                                logo.invertInDark && 'dark:invert'
-                              )}
-                            />
-                          ) : (
-                            <span className="font-mono text-[10px] font-semibold text-ink-muted">
-                              {tech.slice(0, 2).toUpperCase()}
-                            </span>
-                          )}
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                    {category.items.map((tech) => {
+                      const logo = getTechLogo(tech);
+                      return (
+                        <div
+                          key={tech}
+                          className="group/tile flex items-center gap-2.5 rounded-xl border border-border-hairline bg-surface-subtle/75 px-2.5 py-2.5 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30"
+                        >
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline bg-surface p-1.5 transition-transform duration-200 group-hover/tile:scale-105">
+                            {logo ? (
+                              <img
+                                src={logo.src}
+                                alt={`${tech} logo`}
+                                loading="lazy"
+                                className={cn(
+                                  'h-full w-full object-contain',
+                                  logo.invertInDark && 'dark:invert'
+                                )}
+                              />
+                            ) : (
+                              <span className="font-mono text-[10px] font-semibold text-ink-muted">
+                                {tech.slice(0, 2).toUpperCase()}
+                              </span>
+                            )}
+                          </div>
+                          <span className="truncate text-xs font-medium text-ink">
+                            {tech}
+                          </span>
                         </div>
-                        <span className="truncate text-xs font-medium text-ink">
-                          {tech}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </SpotlightCard>
+                      );
+                    })}
+                  </div>
+                </SpotlightCard>
+              </motion.div>
             ))}
           </motion.div>
         </AnimatePresence>

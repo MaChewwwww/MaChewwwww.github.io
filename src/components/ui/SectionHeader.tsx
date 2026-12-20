@@ -38,11 +38,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+      className="mb-10 flex flex-col items-center gap-4 text-center md:flex-row md:items-end md:justify-between md:text-left"
     >
-      <div className="space-y-3.5">
+      <div className="flex flex-col items-center space-y-3.5 md:items-start">
         <div className="inline-flex items-center gap-2.5">
           {/* High-contrast inverted pill: crisp white index badge + matte surface label */}
           <span className="inline-flex items-center overflow-hidden rounded-full border border-border-strong/70 bg-surface font-mono text-[11px] uppercase tracking-[0.14em] shadow-xs">
@@ -55,11 +55,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
           </span>
           <span
             aria-hidden="true"
-            className="hidden h-px w-12 bg-border-strong sm:block"
+            className="hidden h-px w-12 bg-border-strong md:block"
           />
         </div>
 
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl md:text-4xl">
           {renderTitle()}
         </h2>
       </div>
