@@ -1,9 +1,21 @@
-export interface AcademicRecord {
+export interface AcademicPerformanceGroup {
   institution: string;
   period: string;
-  details: string[];
-  achievements?: string[];
-  positions?: string[];
+  records: string[];
+}
+
+export interface OtherAcademicCredential {
+  title: string;
+  subtitle?: string;
+  badge?: string;
+  url?: string;
+  kind: 'diamond' | 'award' | 'scholarship' | 'panelist';
+}
+
+export interface AcademicOverview {
+  performance: AcademicPerformanceGroup[];
+  leadership: string[];
+  otherCredentials: OtherAcademicCredential[];
 }
 
 export interface CertificateProvider {
@@ -19,38 +31,69 @@ export interface EsportsRecord {
   description: string[];
 }
 
-export const academicData: AcademicRecord[] = [
-  {
-    institution: 'Polytechnic University of the Philippines',
-    period: '2023 - Present',
-    details: [
-      "Third Year - 1st Semester: 1.54 GWA - Dean's Lister",
-      "Second Year - 1st Semester: 1.57 GWA - Dean's Lister",
-      "Second Year - 2nd Semester: 1.46 GWA - President's Lister",
-      "First Year - 1st Semester: 1.29 GWA - President's Lister",
-      "First Year - 2nd Semester: 1.33 GWA - President's Lister",
-      'Rank 3 Among Overall BSIT First Year Students',
-      'Iskolar ni Gob (Rizal) - Nina Ynares',
-    ],
-    positions: [
-      'CommITs A.Y. 2025-2026: Lead Developer',
-      'CommITs A.Y. 2024-2025: Backend Developer',
-      'Google Developer Group: Web-Dev Department Member',
-    ],
-    achievements: ['Prototype Hackathon - 1st Place (PUPQC IT Month 2025)'],
-  },
-  {
-    institution: 'Valley High Academy - TVL ICT Strand',
-    period: '2021 - 2023',
-    details: [
-      'Grade 12: 96 GWA - With High Honors',
-      'Grade 11: 91 GWA - With Honors',
-    ],
-    achievements: [
-      'Representative of VHA in Montalban Gender and Development Seminar',
-    ],
-  },
-];
+export const academicOverview: AcademicOverview = {
+  performance: [
+    {
+      institution: 'Valley High Academy — TVL ICT Strand',
+      period: '2021 - 2023',
+      records: [
+        'Grade 12: 96 GWA - With High Honors',
+        'Grade 11: 91 GWA - With Honors',
+      ],
+    },
+    {
+      institution: 'Polytechnic University of the Philippines - Quezon City',
+      period: '2023 - Present',
+      records: [
+        "First Year - 1st Semester: 1.29 GWA - President's Lister",
+        "First Year - 2nd Semester: 1.33 GWA - President's Lister",
+        "Second Year - 1st Semester: 1.57 GWA - Dean's Lister",
+        "Second Year - 2nd Semester: 1.46 GWA - President's Lister",
+        "Third Year - 1st Semester: 1.54 GWA - Dean's Lister",
+        "Third Year - 2nd Semester: 1.57 GWA - Dean's Lister",
+      ],
+    },
+  ],
+  leadership: [
+    'CommITs A.Y. 2025-2026: Lead Developer',
+    'CommITs A.Y. 2024-2025: Backend Developer',
+    'Google Developer Group A.Y. 2024-2025: Web Development Member',
+    'Software Research Group 13th Generation: Lead Developer',
+  ],
+  otherCredentials: [
+    {
+      title: 'Alpaca x lablab.ai AI Trading Agents Hackathon — Global Finalist & Social Engagement Award',
+      subtitle: 'Lead Developer & DevOps Engineer',
+      badge: '1,268 Teams Globally',
+      url: 'https://lnkd.in/p/g2sc6PxR',
+      kind: 'diamond',
+    },
+    {
+      title: 'Rank 3 Among Overall BSIT First Year Students',
+      kind: 'award',
+    },
+    {
+      title: 'Prototype Hackathon - 1st Place (PUPQC IT Month 2025)',
+      kind: 'award',
+    },
+    {
+      title: 'PUPQC Multi Media Film Festival 2025 - Best Picture',
+      kind: 'award',
+    },
+    {
+      title: 'Iskolar ni Gob (Rizal) - Nina Ynares',
+      kind: 'scholarship',
+    },
+    {
+      title: 'Research - Served as a Panelist for title defense of 3rd Year BSIT Students',
+      kind: 'panelist',
+    },
+    {
+      title: 'Intro To Computing - Served as a Panelist for web design of 1st Year BSIT Students',
+      kind: 'panelist',
+    },
+  ],
+};
 
 export const certificateData: CertificateProvider[] = [
   {

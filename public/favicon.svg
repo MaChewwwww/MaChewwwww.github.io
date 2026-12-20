@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <!-- Machined Obsidian Studio Base -->
+    <linearGradient id="bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#282830" />
+      <stop offset="52%" stop-color="#16161B" />
+      <stop offset="100%" stop-color="#0C0C10" />
+    </linearGradient>
+
+    <!-- Soft Overhead Key-Light Wash -->
+    <radialGradient id="studioLight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 10) rotate(90) scale(38 42)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Brushed Silver Rim Bevel -->
+    <linearGradient id="rim" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52" />
+      <stop offset="45%" stop-color="#A1A1AA" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#52525B" stop-opacity="0.35" />
+    </linearGradient>
+
+    <!-- Smooth Top Specular Glint -->
+    <linearGradient id="glint" x1="16" y1="3" x2="48" y2="3" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Left Pillar (Brushed Platinum) -->
+    <linearGradient id="leftPillar" x1="18" y1="21" x2="18" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCCCD6" />
+      <stop offset="100%" stop-color="#8C8C98" />
+    </linearGradient>
+
+    <!-- Right Pillar (Shaded Titanium) -->
+    <linearGradient id="rightPillar" x1="46" y1="21" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8A8B4" />
+      <stop offset="100%" stop-color="#70707C" />
+    </linearGradient>
+
+    <!-- Left Diagonal Wing (Bright Pearl Specular) -->
+    <linearGradient id="leftWing" x1="14" y1="17" x2="32" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E4E4E8" />
+    </linearGradient>
+
+    <!-- Right Diagonal Wing (Machined Silver Facet) -->
+    <linearGradient id="rightWing" x1="50" y1="17" x2="32" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6E6EC" />
+      <stop offset="100%" stop-color="#B8B8C4" />
+    </linearGradient>
+
+    <!-- Sculpted Silver Diamond (Left Specular Facet + Right Brushed Silver Facet) -->
+    <linearGradient id="silverLeft" x1="30" y1="12" x2="30" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E4E4EA" />
+    </linearGradient>
+    <linearGradient id="silverRight" x1="34" y1="12" x2="34" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4D4DC" />
+      <stop offset="100%" stop-color="#9898A6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Architectural Squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#studioLight)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#rim)" stroke-width="1.5" />
+
+  <!-- Smooth Top Specular Glint -->
+  <line x1="16" y1="3" x2="48" y2="3" stroke="url(#glint)" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- Left & Right Sculpted Pillars (tucked seamlessly beneath wings) -->
+  <path d="M13.5 21H22V50H13.5V21Z" fill="url(#leftPillar)" />
+  <path d="M42 21H50.5V50H42V21Z" fill="url(#rightPillar)" />
+
+  <!-- Crisp Fold Shadow Cast Under Wings -->
+  <path d="M13.5 21.8L22 30.3V34.2L13.5 25.7V21.8Z" fill="#09090B" fill-opacity="0.38" />
+  <path d="M50.5 21.8L42 30.3V34.2L50.5 25.7V21.8Z" fill="#09090B" fill-opacity="0.44" />
+
+  <!-- Folded 3D Metallic M Wings -->
+  <path d="M13.5 18H21.8L32 28.6V40.2L13.5 21.8V18Z" fill="url(#leftWing)" />
+  <path d="M50.5 18H42.2L32 28.6V40.2L50.5 21.8V18Z" fill="url(#rightWing)" />
+
+  <!-- Crisp Center Fold Ridge Highlight -->
+  <line x1="32" y1="28.6" x2="32" y2="40" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.9" />
+
+  <!-- Faceted Brushed Silver Diamond Apex -->
+  <path d="M32 12.2L27.8 17.3L32 22.4V12.2Z" fill="url(#silverLeft)" />
+  <path d="M32 12.2L36.2 17.3L32 22.4V12.2Z" fill="url(#silverRight)" />
+</svg>

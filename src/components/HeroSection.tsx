@@ -4,12 +4,18 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Check,
+  Code2,
   Copy,
   FileText,
   GraduationCap,
+  Mail,
 } from 'lucide-react';
 import { profileData } from '../data/profile';
 import { assetUrl } from '../lib/utils';
+import { InteractivePortraitCard } from './ui/InteractivePortraitCard';
+import { GitHubActivityCard } from './ui/GitHubActivityCard';
+import { HeroIdentity } from './ui/HeroIdentity';
+import { SpotlightCard } from './ui/SpotlightCard';
 
 const SocialIconLink: React.FC<{
   href: string;
@@ -22,7 +28,7 @@ const SocialIconLink: React.FC<{
     rel="noopener noreferrer"
     aria-label={label}
     title={label}
-    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-hairline bg-surface text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:text-ink"
+    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-hairline bg-surface/90 text-ink-secondary backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-ink hover:text-canvas"
   >
     {children}
   </a>
@@ -44,80 +50,30 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32"
+      className="relative overflow-hidden pt-24 pb-10 sm:pt-28 sm:pb-12 lg:pt-28 lg:pb-14"
     >
-      {/* Subtle architectural background dots + soft ambient top light */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-architectural-dots [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,black_30%,transparent_100%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-hero-glow"
-      />
-
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Editorial Introduction */}
-          <div className="order-2 lg:order-1 lg:col-span-7 space-y-7">
-            {/* Status Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-border-hairline bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-ink-secondary backdrop-blur-sm"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span>{profileData.availability}</span>
-            </motion.div>
+          <div className="order-2 lg:order-1 lg:col-span-7 space-y-6">
+            {/* 3D Kinetic Name & Animated Role Lockup */}
+            <div className="space-y-4">
+              <HeroIdentity
+                name={profileData.name}
+                role={profileData.role}
+              />
 
-            {/* Name & Role */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4"
-            >
-              <h1 className="font-display text-4xl font-bold tracking-[-0.035em] text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
-                {profileData.name}
-              </h1>
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base"
+              >
+                {profileData.tagline}
+              </motion.p>
+            </div>
 
-              <p className="font-display text-lg font-medium tracking-tight text-ink-secondary sm:text-xl">
-                {profileData.role}
-                <span className="mx-2.5 text-border-strong">/</span>
-                <span className="text-ink">{profileData.secondaryRole}</span>
-              </p>
-
-              <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
-                Building robust, scalable backend architectures and AI-driven full-stack
-                systems — engineered with precision, clarity, and real-world reliability.
-              </p>
-            </motion.div>
-
-            {/* Education Credential Strip */}
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex max-w-full items-center gap-3 rounded-2xl border border-border-hairline bg-surface/80 px-4 py-3 backdrop-blur-sm"
-            >
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border-hairline bg-surface-subtle text-ink">
-                <GraduationCap className="h-4 w-4" />
-              </div>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-ink">
-                  {profileData.education.degree}
-                </p>
-                <p className="truncate text-xs text-ink-secondary">
-                  {profileData.education.institution}
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Minimalist Metrics Strip */}
+            {/* Architectural Metrics Ribbon */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -127,36 +83,37 @@ export const HeroSection: React.FC = () => {
               {profileData.stats.map((stat, idx) => (
                 <div key={stat.label} className="flex items-center gap-8">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono text-2xl font-semibold tracking-tight text-ink tabular-nums">
+                    <span className="font-mono text-2xl font-bold tracking-tight text-ink tabular-nums">
                       {stat.value}
                     </span>
-                    <span className="text-xs font-medium uppercase tracking-wider text-ink-muted">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-ink-muted">
                       {stat.label}
                     </span>
                   </div>
                   {idx < profileData.stats.length - 1 && (
                     <span
                       aria-hidden="true"
-                      className="hidden h-5 w-px bg-border-hairline sm:block"
+                      className="hidden h-5 w-px bg-border-strong sm:block"
                     />
                   )}
                 </div>
               ))}
             </motion.div>
 
-            {/* Primary CTAs & Social Row */}
+            {/* High-Contrast Monochrome CTAs & Social Dock */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col gap-5 pt-1"
+              className="flex flex-col gap-4 pt-1"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="group inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-medium text-canvas transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-canvas shadow-md shadow-black/15 transition-all duration-200 hover:-translate-y-0.5 hover:opacity-92"
                 >
-                  <span>View Selected Work</span>
+                  <Code2 className="h-4 w-4" />
+                  <span>View Development Experience</span>
                   <ArrowDownRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                 </a>
 
@@ -164,11 +121,11 @@ export const HeroSection: React.FC = () => {
                   href={assetUrl(profileData.resumeUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-xl border border-border-hairline bg-surface px-5 py-3 text-sm font-medium text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-subtle"
+                  className="group inline-flex items-center gap-2 rounded-xl border border-border-strong/70 bg-surface px-5 py-3 text-sm font-medium text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/40 hover:bg-surface-subtle"
                 >
                   <FileText className="h-4 w-4 text-ink-secondary" />
                   <span>Download CV</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
                 </a>
               </div>
 
@@ -200,21 +157,23 @@ export const HeroSection: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-border-hairline bg-surface px-3.5 text-xs font-mono text-ink-secondary transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:text-ink cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-border-hairline bg-surface/90 px-3.5 text-xs font-mono text-ink-secondary backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:text-ink cursor-pointer"
                   title="Copy email address"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" />
+                      <Mail className="h-3.5 w-3.5 text-emerald-500" />
                       <span className="text-emerald-600 dark:text-emerald-400">
                         Copied email
                       </span>
+                      <Check className="h-3.5 w-3.5 text-emerald-500" />
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Mail className="h-3.5 w-3.5 text-ink-muted" />
                       <span className="hidden sm:inline">{profileData.email}</span>
                       <span className="sm:hidden">Copy Email</span>
+                      <Copy className="h-3.5 w-3.5 text-ink-muted" />
                     </>
                   )}
                 </button>
@@ -222,77 +181,50 @@ export const HeroSection: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Right Column: Architectural Studio Portrait Frame (Formal_Picture.png Cutout) */}
+          {/* Right Column: Interactive Cutout Portrait + Education Credential */}
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
           >
-            <div className="group relative w-full max-w-[340px] sm:max-w-[380px]">
-              {/* Subtle outer editorial frame */}
-              <div className="relative aspect-[4/4.45] overflow-hidden rounded-3xl border border-border-hairline bg-studio-portrait shadow-2xl shadow-black/10 dark:shadow-black/50">
-                {/* Architectural dot grid inside studio frame */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-architectural-dots opacity-70 [mask-image:radial-gradient(circle_at_50%_40%,black_25%,transparent_85%)]"
-                />
+            <div className="flex w-full max-w-[360px] flex-col gap-3 sm:max-w-[430px]">
+              <InteractivePortraitCard
+                imageSrc={profileData.cutoutImage}
+                name={profileData.name}
+              />
 
-                {/* Top specular hairline */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent dark:via-white/20"
-                />
-
-                {/* Architectural corner registration ticks */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l border-ink/20"
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r border-ink/20"
-                />
-
-                {/* Subtle top monospace metadata */}
-                <div className="pointer-events-none absolute top-4 inset-x-0 flex justify-center">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                    PORTRAIT · 01
-                  </span>
-                </div>
-
-                {/* Transparent Formal Cutout Portrait */}
-                <img
-                  src={assetUrl(profileData.cutoutImage)}
-                  alt={`${profileData.name} formal portrait`}
-                  className="absolute inset-x-0 bottom-0 mx-auto h-[91%] w-full object-contain object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                />
-
-                {/* Gentle bottom vignette for crisp caption legibility */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/55 via-black/15 to-transparent dark:from-black/75 dark:via-black/25"
-                />
-
-                {/* Minimalist Studio Caption */}
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-2xl border border-white/15 bg-black/45 px-3.5 py-2.5 text-white backdrop-blur-md">
-                  <div className="min-w-0">
-                    <p className="font-display text-xs font-semibold tracking-tight">
-                      John Mathew Parocha
+              <SpotlightCard className="rounded-2xl px-3.5 py-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink text-canvas shadow-xs">
+                    <GraduationCap className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0 leading-tight">
+                    <p className="text-[12.5px] font-semibold tracking-tight text-ink xl:whitespace-nowrap">
+                      {profileData.education.degree}
                     </p>
-                    <p className="font-mono text-[10px] text-white/70">
-                      PUPQC · BSIT
+                    <p className="mt-0.5 text-[11px] text-ink-secondary xl:whitespace-nowrap">
+                      {profileData.education.institution}
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300 ring-1 ring-emerald-400/30">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                    ACTIVE
-                  </span>
                 </div>
-              </div>
+              </SpotlightCard>
             </div>
           </motion.div>
         </div>
+
+        {/* Custom GitHub Engineering Activity & Stats in First Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7 lg:mt-8"
+        >
+          <GitHubActivityCard
+            username={profileData.githubUsername}
+            profileUrl={profileData.social.github}
+          />
+        </motion.div>
       </div>
     </section>
   );

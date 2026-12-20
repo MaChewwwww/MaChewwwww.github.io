@@ -48,6 +48,7 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   leaflet: { slug: 'leaflet' },
   recharts: { slug: 'recharts' },
   'recharts data viz': { slug: 'recharts' },
+  'three.js': { slug: 'threejs', invertInDark: true },
   dart: { slug: 'dart' },
   flutterflow: { slug: 'flutter' },
   flutter: { slug: 'flutter' },
@@ -57,10 +58,15 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   postgresql: { slug: 'postgresql' },
   'postgresql / mariadb': { slug: 'postgresql' },
   pgvector: { slug: 'postgresql' },
+  postgis: { slug: 'postgresql' },
   sqlite: { slug: 'sqlite' },
   redis: { slug: 'redis' },
   'google cloud sql': { slug: 'gcp-sql' },
   'google cloud storage': { slug: 'gcp-storage' },
+  minio: { slug: 'minio' },
+  rustfs: { slug: 'rustfs' },
+  'supabase storage': { slug: 'supabase' },
+  'firebase storage': { slug: 'firebase' },
   mongodb: { slug: 'mongodb' },
   supabase: { slug: 'supabase' },
   'supabase auth': { slug: 'supabase' },
@@ -78,15 +84,22 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   fastapi: { slug: 'fastapi' },
   'next.js': { slug: 'nextjs', invertInDark: true },
   'next.js 16': { slug: 'nextjs', invertInDark: true },
+  expo: { slug: 'expo', invertInDark: true },
+  'react native': { slug: 'react' },
+  'react native (expo)': { slug: 'expo', invertInDark: true },
 
   // DevOps & Cloud
   docker: { slug: 'docker' },
+  'docker compose': { slug: 'docker' },
   'docker & nginx': { slug: 'docker' },
   github: { slug: 'github', invertInDark: true },
   'github actions': { slug: 'github-actions' },
   'google cloud': { slug: 'googlecloud' },
   'google cloud vision': { slug: 'googlecloud' },
   'digital ocean': { slug: 'digitalocean' },
+  contabo: { slug: 'contabo' },
+  azure: { slug: 'azure' },
+  'azure vm': { slug: 'azure' },
   vercel: { slug: 'vercel', invertInDark: true },
   'redis upstash': { slug: 'upstash' },
   railway: { slug: 'railway', invertInDark: true },
@@ -94,6 +107,8 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   loki: { slug: 'loki' },
   prometheus: { slug: 'prometheus' },
   nginx: { slug: 'nginx' },
+  caddy: { slug: 'caddy' },
+  hostinger: { slug: 'hostinger' },
 
   // AI & Machine Learning
   opencv: { slug: 'opencv' },
@@ -109,6 +124,8 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   gemini: { slug: 'gemini' },
   prophet: { slug: 'prophet' },
   xgboost: { slug: 'xgboost' },
+  ollama: { slug: 'ollama', invertInDark: true },
+  openclaw: { slug: 'openclaw' },
   'tensorflow.js': { slug: 'tensorflow' },
   'face-api.js': { slug: 'tensorflow' },
 
@@ -116,7 +133,17 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   'github copilot': { slug: 'github-copilot', invertInDark: true },
   'google antigravity': { slug: 'antigravity' },
   chatgpt: { slug: 'chatgpt' },
+  openai: { slug: 'chatgpt' },
+  claude: { slug: 'claude' },
+  deepseek: { slug: 'deepseek' },
+  featherless: { slug: 'featherless' },
   codex: { slug: 'codex', invertInDark: true },
+
+  // Trading, Testing & Verification
+  'alpaca api': { slug: 'alpaca' },
+  pytest: { slug: 'pytest' },
+  vitest: { slug: 'vitest' },
+  playwright: { slug: 'playwright' },
 
   // Security & Validation
   jwt: { slug: 'jwt' },
@@ -125,6 +152,19 @@ const TECH_LOGO_REGISTRY: Record<string, TechLogoMeta> = {
   zod: { slug: 'zod' },
   'auth.js': { slug: 'authjs' },
   'auth.js (nextauth)': { slug: 'authjs' },
+  'better auth': { slug: 'betterauth', invertInDark: true },
+
+  // Media, Geospatial, Search & Algorithms
+  sharp: { slug: 'sharp' },
+  'brevo smtp': { slug: 'brevo' },
+  'challonge api': { slug: 'challonge' },
+  'osrm api': { slug: 'osrm' },
+  'nominatim geocoding': { slug: 'nominatim' },
+  'holt-winters algorithm': { slug: 'timeseries' },
+  'arima (optional)': { slug: 'timeseries' },
+  'vector embeddings': { slug: 'vector-embeddings' },
+  'cosine similarity': { slug: 'cosine-similarity' },
+  'fuzzy algorithm': { slug: 'fuzzy' },
 };
 
 export interface ResolvedTechLogo {

@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react';
 import { ThemeProvider } from './context/ThemeContext';
+import { AmbientBackground } from './components/ui/AmbientBackground';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
@@ -12,7 +13,8 @@ function App() {
   return (
     <ThemeProvider>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen bg-canvas text-ink antialiased selection:bg-indigo-500/20">
+        <div className="relative min-h-screen text-ink antialiased selection:bg-ink/20">
+          <AmbientBackground />
           <Navbar />
           <main>
             <HeroSection />

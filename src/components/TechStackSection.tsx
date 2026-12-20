@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'motion/react';
 import { profileData } from '../data/profile';
 import { getTechLogo } from '../data/techLogos';
 import { cn } from '../lib/utils';
+import { SectionHeader } from './ui/SectionHeader';
+import { SpotlightCard } from './ui/SpotlightCard';
 
 export const TechStackSection: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -21,45 +23,38 @@ export const TechStackSection: React.FC = () => {
     { id: 'all', label: 'All Stack', count: totalCount },
     ...profileData.skillCategories.map((cat) => ({
       id: cat.id,
-      label: cat.label,
+      label:
+        cat.id === 'ai-tools'
+          ? 'AI Tooling'
+          : cat.id === 'ai-ml'
+            ? 'AI & ML'
+            : cat.label,
       count: cat.items.length,
     })),
   ];
 
   return (
-    <section
-      id="stack"
-      className="border-t border-border-hairline py-24 sm:py-28 lg:py-32"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.45 }}
-          className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
-        >
-          <div className="space-y-3">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-              02 / Tech Stack
-            </p>
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Tools & technologies I build with.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-ink-secondary">
-            Spanning backend services, relational & vector databases, cloud observability,
-            computer vision, and AI-assisted engineering workflows.
-          </p>
-        </motion.div>
+    <section id="stack" className="relative py-24 sm:py-28 lg:py-32">
+      <div
+        aria-hidden="true"
+        className="section-accent-divider absolute inset-x-0 top-0 h-px"
+      />
 
-        {/* Minimalist Segmented Category Filter */}
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <SectionHeader
+          index="02"
+          eyebrow="Tech Stack"
+          title="Tools & technologies I build with."
+          mutedWord="I build with."
+          description="Spanning backend services, relational & vector databases, cloud observability, computer vision, and AI-assisted engineering workflows."
+        />
+
+        {/* Crisp Inverted Monochrome Segmented Tab Dock */}
         <div className="mb-10 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto hide-scrollbar">
           <div
             role="tablist"
             aria-label="Tech stack categories"
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-border-hairline bg-surface p-1.5"
+            className="inline-flex items-center gap-1 rounded-2xl border border-border-hairline bg-surface p-1.5 shadow-xs"
           >
             {filterOptions.map((option) => {
               const isActive = activeCategory === option.id;
@@ -71,22 +66,26 @@ export const TechStackSection: React.FC = () => {
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(option.id)}
                   className={cn(
-                    'relative inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer',
-                    isActive ? 'text-canvas' : 'text-ink-secondary hover:text-ink'
+                    'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer',
+                    isActive
+                      ? 'text-canvas'
+                      : 'text-ink-secondary hover:text-ink'
                   )}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="stack-active-tab"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 -z-0 rounded-xl bg-ink"
+                      className="absolute inset-0 -z-0 rounded-xl bg-ink shadow-xs"
                     />
                   )}
                   <span className="relative z-10">{option.label}</span>
                   <span
                     className={cn(
-                      'relative z-10 font-mono text-[10px] tabular-nums',
-                      isActive ? 'text-canvas/70' : 'text-ink-muted'
+                      'relative z-10 rounded-md px-1.5 py-0.5 font-mono text-[10px] tabular-nums',
+                      isActive
+                        ? 'bg-canvas/20 text-canvas'
+                        : 'bg-surface-subtle text-ink-muted'
                     )}
                   >
                     {option.count}
@@ -97,7 +96,7 @@ export const TechStackSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Visual Logo Matrix */}
+        {/* Visual Logo Matrix inside Architectural Spotlight Containers */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -105,16 +104,16 @@ export const TechStackSection: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22 }}
-            className="space-y-10"
+            className="space-y-6"
           >
             {visibleCategories.map((category, categoryIdx) => (
-              <div key={category.id} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-border-hairline pb-2.5">
+              <SpotlightCard key={category.id} className="p-5 sm:p-6">
+                <div className="mb-4 flex items-center justify-between border-b border-border-hairline pb-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] text-ink-muted">
+                    <span className="rounded-md bg-ink px-2 py-0.5 font-mono text-[10px] font-semibold text-canvas">
                       {String(categoryIdx + 1).padStart(2, '0')}
                     </span>
-                    <h3 className="font-display text-sm font-semibold tracking-tight text-ink">
+                    <h3 className="font-display text-sm font-semibold tracking-tight text-ink sm:text-base">
                       {category.label}
                     </h3>
                   </div>
@@ -129,9 +128,9 @@ export const TechStackSection: React.FC = () => {
                     return (
                       <div
                         key={tech}
-                        className="group flex items-center gap-3 rounded-xl border border-border-hairline bg-surface px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-subtle"
+                        className="group/tile flex items-center gap-2.5 rounded-xl border border-border-hairline bg-surface-subtle/75 px-2.5 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline/70 bg-surface-subtle p-1.5 transition-transform duration-200 group-hover:scale-105">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border-hairline bg-surface p-1.5 transition-transform duration-200 group-hover/tile:scale-105">
                           {logo ? (
                             <img
                               src={logo.src}
@@ -148,14 +147,14 @@ export const TechStackSection: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <span className="truncate text-xs font-medium text-ink sm:text-[13px]">
+                        <span className="truncate text-xs font-medium text-ink">
                           {tech}
                         </span>
                       </div>
                     );
                   })}
                 </div>
-              </div>
+              </SpotlightCard>
             ))}
           </motion.div>
         </AnimatePresence>

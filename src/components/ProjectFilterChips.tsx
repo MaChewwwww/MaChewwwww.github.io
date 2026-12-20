@@ -2,12 +2,12 @@ import React from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Briefcase,
-  Check,
   Globe,
   GraduationCap,
   LayoutGrid,
   RotateCcw,
   Terminal,
+  Trophy,
 } from 'lucide-react';
 import { type Project, type ProjectCategory } from '../data/projects';
 import { cn } from '../lib/utils';
@@ -20,7 +20,6 @@ export interface CategoryVisualConfig {
   activeClass: string;
   activeCountClass: string;
   badgeClass: string;
-  dotClass: string;
   hasLivePulse?: boolean;
 }
 
@@ -31,12 +30,23 @@ const CATEGORY_VISUALS: Record<ProjectCategory, CategoryVisualConfig> = {
     axis: 'origin',
     icon: GraduationCap,
     activeClass:
-      'border-indigo-500/55 bg-indigo-500/10 text-indigo-700 dark:border-indigo-400/45 dark:bg-indigo-500/15 dark:text-indigo-200 shadow-[0_0_24px_-8px_rgba(99,102,241,0.55)]',
+      'border-ink bg-ink text-canvas shadow-sm',
     activeCountClass:
-      'bg-indigo-500/15 text-indigo-700 dark:bg-indigo-400/20 dark:text-indigo-200',
+      'bg-canvas/20 text-canvas',
     badgeClass:
-      'border-indigo-500/25 bg-indigo-500/8 text-indigo-700 dark:border-indigo-400/25 dark:bg-indigo-500/12 dark:text-indigo-300',
-    dotClass: 'bg-indigo-500 dark:bg-indigo-400',
+      'border-border-strong/70 bg-surface-subtle text-ink',
+  },
+  Hackathon: {
+    label: 'Hackathon',
+    shortLabel: 'Hackathon',
+    axis: 'origin',
+    icon: Trophy,
+    activeClass:
+      'border-cyan-600/60 bg-cyan-500/14 text-cyan-950 dark:border-cyan-300/55 dark:bg-cyan-400/15 dark:text-cyan-200',
+    activeCountClass:
+      'bg-cyan-600/15 text-cyan-950 dark:bg-cyan-300/20 dark:text-cyan-100',
+    badgeClass:
+      'border-cyan-600/25 bg-cyan-500/10 text-cyan-950 dark:border-cyan-300/25 dark:bg-cyan-400/10 dark:text-cyan-200',
   },
   Freelance: {
     label: 'Freelance',
@@ -44,12 +54,11 @@ const CATEGORY_VISUALS: Record<ProjectCategory, CategoryVisualConfig> = {
     axis: 'origin',
     icon: Briefcase,
     activeClass:
-      'border-amber-500/55 bg-amber-500/10 text-amber-800 dark:border-amber-400/45 dark:bg-amber-500/15 dark:text-amber-200 shadow-[0_0_24px_-8px_rgba(245,158,11,0.55)]',
+      'border-amber-600/60 bg-amber-500/14 text-amber-900 dark:border-amber-300/55 dark:bg-amber-400/15 dark:text-amber-200',
     activeCountClass:
-      'bg-amber-500/15 text-amber-800 dark:bg-amber-400/20 dark:text-amber-200',
+      'bg-amber-600/15 text-amber-900 dark:bg-amber-300/20 dark:text-amber-100',
     badgeClass:
-      'border-amber-500/25 bg-amber-500/8 text-amber-800 dark:border-amber-400/25 dark:bg-amber-500/12 dark:text-amber-300',
-    dotClass: 'bg-amber-500 dark:bg-amber-400',
+      'border-amber-600/25 bg-amber-500/10 text-amber-900 dark:border-amber-300/25 dark:bg-amber-400/10 dark:text-amber-200',
   },
   Deployed: {
     label: 'Deployed',
@@ -57,12 +66,11 @@ const CATEGORY_VISUALS: Record<ProjectCategory, CategoryVisualConfig> = {
     axis: 'status',
     icon: Globe,
     activeClass:
-      'border-emerald-500/55 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/45 dark:bg-emerald-500/15 dark:text-emerald-200 shadow-[0_0_24px_-8px_rgba(16,185,129,0.55)]',
+      'border-emerald-600/60 bg-emerald-500/14 text-emerald-900 dark:border-emerald-400/55 dark:bg-emerald-400/15 dark:text-emerald-200',
     activeCountClass:
-      'bg-emerald-500/15 text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200',
+      'bg-emerald-600/15 text-emerald-900 dark:bg-emerald-400/20 dark:text-emerald-100',
     badgeClass:
-      'border-emerald-500/25 bg-emerald-500/8 text-emerald-800 dark:border-emerald-400/25 dark:bg-emerald-500/12 dark:text-emerald-300',
-    dotClass: 'bg-emerald-500 dark:bg-emerald-400',
+      'border-emerald-600/25 bg-emerald-500/10 text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300',
     hasLivePulse: true,
   },
   Local: {
@@ -71,12 +79,11 @@ const CATEGORY_VISUALS: Record<ProjectCategory, CategoryVisualConfig> = {
     axis: 'status',
     icon: Terminal,
     activeClass:
-      'border-sky-500/55 bg-sky-500/10 text-sky-800 dark:border-sky-400/45 dark:bg-sky-500/15 dark:text-sky-200 shadow-[0_0_24px_-8px_rgba(14,165,233,0.55)]',
+      'border-zinc-500/70 bg-zinc-500/16 text-ink dark:border-zinc-300/55 dark:bg-zinc-200/15 dark:text-white',
     activeCountClass:
-      'bg-sky-500/15 text-sky-800 dark:bg-sky-400/20 dark:text-sky-200',
+      'bg-ink/12 text-ink dark:bg-white/20 dark:text-white',
     badgeClass:
-      'border-sky-500/25 bg-sky-500/8 text-sky-800 dark:border-sky-400/25 dark:bg-sky-500/12 dark:text-sky-300',
-    dotClass: 'bg-sky-500 dark:bg-sky-400',
+      'border-border-hairline bg-surface-subtle text-ink-secondary',
   },
 };
 
@@ -127,7 +134,11 @@ interface ProjectFilterChipsProps {
   onReset: () => void;
 }
 
-const ORIGIN_CATEGORIES: ProjectCategory[] = ['Academic & Research', 'Freelance'];
+const ORIGIN_CATEGORIES: ProjectCategory[] = [
+  'Academic & Research',
+  'Hackathon',
+  'Freelance',
+];
 const STATUS_CATEGORIES: ProjectCategory[] = ['Deployed', 'Local'];
 
 export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
@@ -139,13 +150,15 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
 }) => {
   const isAllActive = selectedCategories.length === 0;
 
-  // Compute live combinable match counts for every chip
   const getChipCount = (category: ProjectCategory): number => {
     const isSelected = selectedCategories.includes(category);
     if (isSelected) {
       return filteredCount;
     }
-    const hypothetical = [...selectedCategories, category];
+    const base = STATUS_CATEGORIES.includes(category)
+      ? selectedCategories.filter((item) => !STATUS_CATEGORIES.includes(item))
+      : selectedCategories;
+    const hypothetical = [...base, category];
     return projects.filter((project) =>
       hypothetical.every((cat) => project.categories.includes(cat))
     ).length;
@@ -171,18 +184,17 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
           'group relative inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-xs font-medium transition-all duration-200 cursor-pointer select-none sm:text-[13px]',
           isSelected
             ? meta.activeClass
-            : 'border-border-hairline bg-surface text-ink-secondary hover:border-border-strong hover:bg-surface-subtle hover:text-ink',
-          isZeroPreview && 'opacity-50 hover:opacity-80'
+            : 'border-border-hairline bg-surface-subtle/75 text-ink-secondary hover:border-border-strong hover:bg-surface hover:text-ink',
+          isZeroPreview && 'opacity-45 hover:opacity-80'
         )}
       >
-        {/* Status Indicator / Icon */}
         <span className="relative flex items-center justify-center">
           {meta.hasLivePulse ? (
             <span className="relative flex h-2 w-2">
               <span
                 className={cn(
                   'absolute inline-flex h-full w-full rounded-full bg-emerald-400',
-                  isSelected ? 'animate-pulse-ring' : 'opacity-40'
+                  isSelected ? 'animate-pulse-ring' : 'opacity-45'
                 )}
               />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -194,41 +206,25 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
 
         <span>{meta.label}</span>
 
-        {/* Live Match Count Pill */}
         <span
           className={cn(
             'inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums transition-colors',
             isSelected
               ? meta.activeCountClass
-              : 'bg-surface-subtle text-ink-muted group-hover:text-ink-secondary'
+              : 'bg-surface text-ink-muted group-hover:text-ink-secondary'
           )}
         >
           {count}
         </span>
-
-        {/* Active Checkmark Micro-Badge */}
-        <AnimatePresence initial={false}>
-          {isSelected && (
-            <motion.span
-              initial={{ width: 0, opacity: 0, scale: 0.6 }}
-              animate={{ width: 'auto', opacity: 1, scale: 1 }}
-              exit={{ width: 0, opacity: 0, scale: 0.6 }}
-              transition={{ duration: 0.16 }}
-              className="flex items-center overflow-hidden"
-            >
-              <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-            </motion.span>
-          )}
-        </AnimatePresence>
       </motion.button>
     );
   };
 
   return (
-    <div className="space-y-4">
-      {/* Main Interactive Chip Rail */}
-      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-        {/* All Chip */}
+    <div className="flex flex-wrap items-center gap-3">
+      {/* Custom Tactile Filter Dock */}
+      <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl border border-border-hairline bg-surface p-2 shadow-xs sm:gap-2.5 sm:p-2.5">
+        {/* All Chip — Crisp Inverted Monochrome Pill */}
         <motion.button
           type="button"
           onClick={onReset}
@@ -239,8 +235,8 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
           className={cn(
             'inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-medium transition-all duration-200 cursor-pointer select-none sm:text-[13px]',
             isAllActive
-              ? 'border-ink bg-ink text-canvas shadow-sm'
-              : 'border-border-hairline bg-surface text-ink-secondary hover:border-border-strong hover:bg-surface-subtle hover:text-ink'
+              ? 'border-ink bg-ink text-canvas shadow-xs'
+              : 'border-border-hairline bg-surface-subtle/75 text-ink-secondary hover:border-border-strong hover:bg-surface hover:text-ink'
           )}
         >
           <LayoutGrid className="h-3.5 w-3.5 shrink-0" />
@@ -250,14 +246,13 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
               'inline-flex min-w-[1.35rem] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums',
               isAllActive
                 ? 'bg-canvas/20 text-canvas'
-                : 'bg-surface-subtle text-ink-muted'
+                : 'bg-surface text-ink-muted'
             )}
           >
             {projects.length}
           </span>
         </motion.button>
 
-        {/* Subtle divider */}
         <span
           aria-hidden="true"
           className="mx-0.5 hidden h-5 w-px bg-border-hairline sm:block"
@@ -268,7 +263,6 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
           {ORIGIN_CATEGORIES.map(renderChip)}
         </div>
 
-        {/* Subtle divider */}
         <span
           aria-hidden="true"
           className="mx-0.5 hidden h-5 w-px bg-border-hairline sm:block"
@@ -280,48 +274,24 @@ export const ProjectFilterChips: React.FC<ProjectFilterChipsProps> = ({
         </div>
       </div>
 
-      {/* Helper Hint / Active Multi-Select Summary */}
-      <div className="flex min-h-[28px] flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-        <AnimatePresence mode="wait">
-          {isAllActive ? (
-            <motion.p
-              key="hint"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16 }}
-              className="font-mono text-[11px]"
-            >
-              Tip: Select multiple chips to combine filters (e.g. Freelance + Deployed).
-            </motion.p>
-          ) : (
-            <motion.div
-              key="active-summary"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16 }}
-              className="flex flex-wrap items-center gap-2.5"
-            >
-              <span className="font-mono text-[11px] text-ink-secondary tabular-nums">
-                Showing <strong className="text-ink">{filteredCount}</strong> of{' '}
-                {projects.length} projects matching{' '}
-                <span className="text-ink">
-                  {selectedCategories.join(' + ')}
-                </span>
-              </span>
-              <button
-                type="button"
-                onClick={onReset}
-                className="inline-flex items-center gap-1 rounded-lg border border-border-hairline bg-surface px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-border-strong hover:text-ink cursor-pointer"
-              >
-                <RotateCcw className="h-3 w-3" />
-                <span>Reset</span>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      {/* Inline Reset Button (appears beside the filter dock when filters are active) */}
+      <AnimatePresence>
+        {!isAllActive && (
+          <motion.button
+            key="reset-filters"
+            type="button"
+            onClick={onReset}
+            initial={{ opacity: 0, x: -6, scale: 0.96 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: -6, scale: 0.96 }}
+            transition={{ duration: 0.16 }}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong/75 bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-ink hover:text-canvas cursor-pointer"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Reset</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
