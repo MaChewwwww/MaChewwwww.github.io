@@ -35,12 +35,12 @@ export const projectsData: Project[] = [
   {
     id: 'gfmic-registration',
     date: 'November 2026',
-    name: 'GFMIC Events & Seminar Registration Platform',
-    role: ['Lead Developer', 'Full-Stack Developer', 'DevOps Engineer'],
+    name: 'GFMIC Event Management Platform',
+    role: ['Sole Developer', 'Full-Stack Developer', 'DevOps Engineer'],
     description:
-      'Production Next.js 16 & PostgreSQL 17 event registration, QR attendance, payment verification, and Secretariat operations platform for the Government Financial Management Innovators Circle (GFMIC), Inc.',
+      'Production Next.js 16, PostgreSQL 17, and Docker event management platform built as sole developer from the Business Requirements Document of the IT officer of Government Financial Management Innovators Circle (GFMIC), Inc.',
     longDescription:
-      'Developed by Software Research Group (13th Generation) for the Government Financial Management Innovators Circle (GFMIC), Inc., this full-stack Next.js 16 and PostgreSQL 17 platform powers public seminar registration, Secretariat event-day operations, and Admin account governance. Delegates can browse Face-to-Face and Online/Zoom seminars and complete individual or group registrations with government agency directory lookup and Philippine contact validation. Behind the scenes, Secretariat and Admin portals handle QR check-in and Zoom attendance verification, manual payment proof review with shared-slip support, automated Brevo service-invoice and reminder delivery, walk-in intake, certificate release tracking with PDF previews, multi-tab ExcelJS reporting, and RustFS S3-compatible private document storage — all secured by Better Auth with password and email OTP sign-in and deployed via isolated Docker Compose staging and production environments.',
+      'Served as sole developer under Software Research Group (13th Generation) translating a Business Requirements Document (BRD) from the IT officer of the Government Financial Management Innovators Circle (GFMIC), Inc. into a production Next.js 16, PostgreSQL 17, and Docker platform. The system powers public Face-to-Face and Online/Zoom delegate registration, Secretariat event-day operations (QR check-in, Zoom attendance verification, walk-in intake, manual payment proof review, certificate release), and automated Secretariat email workflows for passes, reminders, and service invoices via Brevo. Engineered end-to-end with OWASP-aligned security controls (CSP, HSTS, same-origin CSRF guards, PostgreSQL-backed rate limiting, spreadsheet injection neutralization), private RustFS S3 document storage, data privacy safeguards, and append-only PostgreSQL security audit logs across isolated staging and production environments.',
     technologies: [
       'Next.js',
       'React',
@@ -141,7 +141,7 @@ export const projectsData: Project[] = [
     description:
       'Global Finalist and Social Engagement Award winner among 1,268 teams in the Alpaca x lablab.ai AI Trading Agents Hackathon — an autonomous multi-agent trading platform with deterministic risk governance and ShadowFund counterfactual simulation.',
     longDescription:
-      'PRISM by Team ISKOLAR is a defense-first autonomous AI trading platform built for the Alpaca x lablab.ai AI Trading Agents Hackathon, where it placed as a Global Finalist and won the Social Engagement Award among 1,268 competing teams worldwide. PRISM takes a single market signal and breaks it down across specialized AI agents (News, Quantitative, Industry, Fundamental, Macro, and Market Reaction) that debate theses and structure proposals while strict deterministic rules alone govern execution against Alpaca paper-trading endpoints. Every decision is concurrently evaluated by ShadowFund, a counterfactual simulation engine comparing alternative stances across identical market timelines. Serving as Lead Developer and DevOps Engineer, I owned full-stack integration, infrastructure, Azure VM deployment, and a protected Feature Branch -> Pull Request -> Staging -> Production CI/CD pipeline backed by 232 passing automated tests (204 Pytest and 28 Vitest).',
+      'PRISM by Team ISKOLAR is a defense-first autonomous AI trading platform built for the Alpaca x lablab.ai AI Trading Agents Hackathon, where it placed as a Global Finalist and won the Social Engagement Award among 1,268 competing teams worldwide. PRISM breaks down each market signal across 7 specialized AI agents (News, Quantitative, Industry, Fundamental, Macro, Market Reaction, and Trading Decision) plus an adversarial Risk Management agent, while a deterministic Rules Engine alone governs execution against Alpaca paper-trading endpoints. Every decision is concurrently evaluated by ShadowFund, a counterfactual simulation engine comparing alternative stances across identical market timelines. Serving as Lead Developer and DevOps Engineer for the 6-person team, I owned full-stack integration, Azure VM infrastructure (Docker Compose, Nginx SSL/TLS), and a protected Feature Branch -> Pull Request -> Staging -> Production CI/CD pipeline backed by 232 passing automated tests (204 Pytest and 28 Vitest).',
     technologies: [
       'Next.js',
       'React',
@@ -172,10 +172,10 @@ export const projectsData: Project[] = [
       'images/PRISM/2.jpg',
     ],
     features: [
-      'Multi-Agent Specialist Matrix: Breaks down each market signal across dedicated News, Quantitative, Industry, Fundamental, Macro, and Market Reaction AI agents powered by DeepSeek, Claude, Gemini, OpenAI, and Featherless.',
-      'Deterministic Governance Engine: Separates AI research from trade authorization so strict mathematical risk guardrails alone approve or reject execution on Alpaca paper trading.',
+      'Multi-Agent Specialist Matrix: Breaks down each market signal across 7 specialist AI agents (News, Quantitative, Industry, Fundamental, Macro, Market Reaction, Trading Decision) plus an adversarial Risk Management agent.',
+      'Deterministic Governance Engine: Separates AI research from trade authorization so strict mathematical risk guardrails alone approve or reject execution on Alpaca paper trading (0 unauthorized orders).',
       'ShadowFund Counterfactual Simulation: Concurrently evaluates alternative strategies (cash preservation, half sizing, contrarian stances, specialist variants) across identical market timelines.',
-      'Live Hackathon Trading Scorecard: Completed the 3-day live run profitable and 100% cash flat (+$151.71 net realized P&L, +$964.67 Day 3 harvest with +110% NVDA exit, 232 cycles, 95.5% fill rate, and 419,484 real-time IV observations).',
+      'Live Hackathon Trading Scorecard: Completed the 4-day live autonomous run profitable and 100% cash flat (+$151.34 net profit from $100,000 baseline, -0.835% peak drawdown, 262 cycles at 100% uptime, 138 authorizations evaluated with 0 unauthorized orders).',
       'Alpaca Ecosystem Integration: Connects Alpaca API, Alpaca CLI, and Alpaca MCP for real-time market data ingestion, paper-only order routing, and execution receipts.',
       'Protected Multi-Stage CI/CD Pipeline: Automated Feature Branch -> Pull Request -> Staging -> Production workflow on GitHub Actions with code quality, contract, dependency, secret, and container checks.',
       'Comprehensive Test Suite: Verified reliability with 232 passing automated tests — 204 Pytest backend tests and 28 Vitest frontend tests.',
@@ -360,7 +360,7 @@ export const projectsData: Project[] = [
       'Event-Driven Data Consistency: Ensuring reliable cross-service communication using RabbitMQ for audit events, notifications, and material writes.',
       'Scalable Deployment: Managing complex Docker Compose configurations with shared infrastructure (Redis, Postgres, RabbitMQ, MinIO) and automated environment bootstrapping.',
     ],
-    liveDemo: 'http://167.99.73.121:3000/',
+    liveDemo: 'https://bgh-one.life/',
     showLiveDemo: true,
     showGithub: false,
   },
@@ -717,6 +717,53 @@ export const projectsData: Project[] = [
       'Solo Project Management: Served as sole architect and developer from ERD design through AI service implementation and reactive frontend components.',
       'Biometric Tracking Logic: Built historical users_body_record tracking across weight, height, and body composition trends.',
       'Security & API Integration: Secured Gemini API interactions using strict environment configuration and protected headers.',
+    ],
+    showLiveDemo: false,
+    showGithub: false,
+  },
+  {
+    id: 'edvocate-colorlink',
+    date: 'October 2025',
+    name: 'EdVocate — ColorLink HIV Awareness & Stigma Reduction Platform',
+    role: ['Full-Stack Developer'],
+    description:
+      'A freelance Next.js & TypeScript public health platform commissioned under a formal Memorandum of Agreement (MOA) with EdVocate (Technological Institute of the Philippines - Quezon City), funded by Pasig Social Hygiene Clinic.',
+    longDescription:
+      'Commissioned as an independent freelance Website Application Developer under a signed Memorandum of Agreement (MOA) with EdVocate, a student-led organization at the Technological Institute of the Philippines - Quezon City (TIP-QC), with project funding from the Pasig Social Hygiene Clinic. Built as the interactive digital companion to their feasibility project "ColorLink: An Interactive Coloring Book for HIV Awareness and Stigma Reduction," the platform bridges physical coloring book pages with scannable QR-linked web modules, interactive Philippine HIV surveillance infographics (Chart.js), mobile-first educational lessons, animated learning videos, a Google Maps & Places API testing clinic locator, a community art hub, and 24/7 HIV support organization hotlines. Showcased here strictly for professional portfolio attribution per MOA Articles IV.B and VII; educational materials and the ColorLink concept remain owned by EdVocate (MOA Page 1 excerpt included with third-party representative name redacted for privacy).',
+    technologies: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Chart.js',
+      'Google Maps API',
+      'QRCode.react',
+      'Vercel',
+    ],
+    categories: ['Freelance', 'Local'],
+    images: [
+      'images/EdVocate/1.jpg',
+      'images/EdVocate/2.jpg',
+      'images/EdVocate/3.jpg',
+      'images/EdVocate/4.jpg',
+      'images/EdVocate/5.jpg',
+      'images/EdVocate/6.jpg',
+      'images/EdVocate/7.jpg',
+      'images/EdVocate/8.jpg',
+    ],
+    features: [
+      'ColorLink QR-to-Web Bridge: Floating QR modal on every route generating Level-H scannable QR codes with client-side 1024px HD PNG downloads to link printed coloring book pages directly to web lessons.',
+      'Interactive HIV Surveillance Infographics: Multi-section Chart.js & datalabels analytics covering the Philippine National Care Cascade, diagnosis trends, mode of transmission, viral load suppression, and geographic distribution.',
+      'Structured Multi-Topic Lessons & Video Library: Five mobile-first HIV awareness lesson modules, self-testing kit guides, and localized educational videos (HIV 101, HIV Prevention, Paano Magpa-Test).',
+      'Geospatial Clinic Locator: Google Maps JavaScript & Places API integration detecting user geolocation to locate HIV testing clinics within a 10km radius with distance calculations and graceful fallbacks.',
+      '24/7 Support Hotlines & Community Art Hub: Interactive modal directory for Philippine HIV advocacy organizations (Project Red Ribbon, PLHIV Response Center, PAFPI, DOH Clinics) and community art showcase.',
+      'Formal Institutional Collaboration (MOA): Executed under a signed Memorandum of Agreement with EdVocate (TIP-QC) supported by funding from Pasig Social Hygiene Clinic.',
+    ],
+    challenges: [
+      'Print-to-Digital QR Workflow: Engineered dynamic client-side SVG-to-1024px Canvas PNG export so the research team could generate print-ready QR codes for physical coloring book pages without external shorteners.',
+      'Visualizing Complex Public Health Data: Translated multi-series DOH Philippine HIV surveillance statistics into responsive, accessible Chart.js visual narratives across mobile and desktop viewports.',
+      'Empathetic, Stigma-Free Mobile-First UX: Designed a warm, privacy-first cobalt interface (zero tracking scripts) tailored for accessible grassroots health education across low-bandwidth mobile devices.',
+      'Formal Contract & IP Governance: Delivered milestones on schedule under formal MOA terms separating developer source-code IP from EdVocate educational content ownership.',
     ],
     showLiveDemo: false,
     showGithub: false,

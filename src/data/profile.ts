@@ -65,7 +65,7 @@ export const profileData: ProfileData = {
   availability: 'Available for new projects',
   cutoutImage: 'Formal_Picture.png',
   studioImage: 'Formal_Picture_BG.png',
-  resumeUrl: 'PAROCHA-CV_v2.pdf',
+  resumeUrl: 'John_Mathew_Parocha_CV.pdf',
   email: 'parocha.johnmathew23@gmail.com',
   githubUsername: 'MaChewwwww',
   education: {

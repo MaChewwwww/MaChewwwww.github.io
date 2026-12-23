@@ -269,7 +269,7 @@ export const ContactFooter: React.FC = () => {
                 className="group inline-flex items-center gap-2 rounded-xl border border-white/18 bg-white/[0.07] px-3.5 py-2 font-mono text-xs transition-[transform,background-color,color] duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-[#141417] active:scale-95 dark:border-black/15 dark:bg-black/[0.05] dark:hover:bg-[#141417] dark:hover:text-[#f7f7f5]"
               >
                 <FileText className="h-3.5 w-3.5 opacity-75" />
-                <span>PAROCHA-CV_v2.pdf</span>
+                <span>{profileData.resumeUrl}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 opacity-65 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
               </a>
             </div>
