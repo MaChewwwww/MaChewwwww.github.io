@@ -37,6 +37,7 @@ const SocialIconLink: React.FC<{
 
 export const HeroSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
+  const [portraitReady, setPortraitReady] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
@@ -193,7 +194,7 @@ export const HeroSection: React.FC = () => {
             className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
           >
             <div className="flex w-full max-w-[360px] flex-col gap-3 sm:max-w-[430px]">
-              <PortraitReveal>
+              <PortraitReveal onFlipComplete={() => setPortraitReady(true)}>
                 <InteractivePortraitCard
                   imageSrc={profileData.cutoutImage}
                   name={profileData.name}
@@ -233,6 +234,7 @@ export const HeroSection: React.FC = () => {
           className="mt-7 lg:mt-8"
         >
           <GitHubActivityCard
+            portraitReady={portraitReady}
             username={profileData.githubUsername}
             profileUrl={profileData.social.github}
           />

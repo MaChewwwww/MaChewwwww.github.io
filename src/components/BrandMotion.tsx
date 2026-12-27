@@ -28,7 +28,9 @@ export function BrandMotion({ variant }: { variant: 'icon' | 'wordmark' }) {
   const visible = useInView(container, { once: true, amount: 0.5 });
   const [fallback, setFallback] = useState(false);
   const icon = variant === 'icon';
-  const base = assetUrl(`brand/link/${theme}/${variant}`);
+  // The navbar tile uses the opposite background from the page.
+  const surface = icon ? (theme === 'dark' ? 'light' : 'dark') : theme;
+  const base = assetUrl(`brand/link/${surface}/${variant}`);
   const poster = base + '.webp';
 
   return (
@@ -63,7 +65,10 @@ export function BrandMotion({ variant }: { variant: 'icon' | 'wordmark' }) {
   );
 }
 
-export function PortraitReveal({ children }: { children: React.ReactNode }) {
+export function PortraitReveal({ children, onFlipComplete }: {
+  children: React.ReactNode;
+  onFlipComplete: () => void;
+}) {
   const { theme } = useTheme();
   const reduced = useReducedMotion();
   const [showPhoto, setShowPhoto] = useState(false);
@@ -84,11 +89,15 @@ export function PortraitReveal({ children }: { children: React.ReactNode }) {
       <div
         className="relative transition-transform duration-[850ms] ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none"
         onTransitionEnd={event => {
-          if (event.target === event.currentTarget && flipped) setFinished(true);
+          if (event.target === event.currentTarget && flipped) {
+            setFinished(true);
+            onFlipComplete();
+          }
         }}
+        data-portrait-flip={showPhoto && !reduced ? "active" : undefined}
         style={{ transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
       >
-        <div className="absolute inset-0 grid place-items-center overflow-hidden rounded-[1.75rem] border border-border-strong/75 bg-studio-portrait shadow-xl [backface-visibility:hidden]">
+        <div className="portrait-face absolute inset-0 grid place-items-center overflow-hidden rounded-[1.75rem] border border-border-strong/75 bg-studio-portrait shadow-xl [backface-visibility:hidden]">
           <div className="absolute inset-0 bg-architectural-dots opacity-50" />
           {!reduced && !finished && (
             <div aria-hidden="true" className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${holding || flipped ? 'opacity-0' : 'opacity-100'}`}>

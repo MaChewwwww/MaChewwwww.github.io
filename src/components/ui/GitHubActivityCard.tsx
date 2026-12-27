@@ -16,6 +16,7 @@ interface ContributionApiResponse {
 }
 
 interface GitHubActivityCardProps {
+  portraitReady: boolean;
   username: string;
   profileUrl: string;
 }
@@ -54,9 +55,11 @@ function getLevelCellClass(level: 0 | 1 | 2 | 3 | 4): string {
  * and high-contrast inverted stat pills.
  */
 export const GitHubActivityCard: React.FC<GitHubActivityCardProps> = ({
+  portraitReady,
   username,
   profileUrl,
 }) => {
+  const [gridVisible, setGridVisible] = useState(false);
   const [days, setDays] = useState<ContributionDay[]>([]);
   const [totalLastYear, setTotalLastYear] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -300,6 +303,10 @@ export const GitHubActivityCard: React.FC<GitHubActivityCardProps> = ({
           animate={{ opacity: 1 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-x-auto pb-1 thin-scrollbar"
+          data-portrait-ready={portraitReady}
+          viewport={{ once: true, amount: 0.35 }}
+          data-grid-visible={gridVisible}
+          onViewportEnter={() => setGridVisible(true)}
         >
           <div className="mx-auto w-max">
             {/* Month Labels */}
@@ -352,11 +359,19 @@ export const GitHubActivityCard: React.FC<GitHubActivityCardProps> = ({
                           aria-label={`${day.count} contributions on ${formatHumanDate(day.date)}`}
                           className={cn(
                             'h-[12px] w-[12px] rounded-[3px] transition-all duration-150 cursor-pointer focus:outline-none',
-                            getLevelCellClass(day.level),
+                            getLevelCellClass(0),
                             isHovered &&
                               'scale-125 ring-2 ring-ink dark:ring-white z-10'
                           )}
-                        />
+                        >
+                          {day.level > 0 && (
+                            <span
+                              aria-hidden="true"
+                              className={cn('contribution-fill block size-full rounded-[3px]', getLevelCellClass(day.level))}
+                              style={{ animationDelay: `${wIdx * 32 + dIdx * 16}ms` }}
+                            />
+                          )}
+                        </button>
                       );
                     })}
                   </div>

@@ -71,7 +71,7 @@ export const InteractivePortraitCard: React.FC<InteractivePortraitCardProps> = (
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="group relative aspect-[4/3.75] overflow-hidden rounded-[1.75rem] border border-border-strong/75 bg-studio-portrait shadow-2xl shadow-black/15 transition-colors duration-300 hover:border-border-strong dark:shadow-black/50"
+        className="portrait-face group relative aspect-[4/3.75] overflow-hidden rounded-[1.75rem] border border-border-strong/75 bg-studio-portrait shadow-2xl shadow-black/15 transition-colors duration-300 hover:border-border-strong dark:shadow-black/50"
       >
         {/* Fine architectural dot texture inside studio backdrop */}
         <div
@@ -98,19 +98,19 @@ export const InteractivePortraitCard: React.FC<InteractivePortraitCardProps> = (
         {/* Subtle four-corner architectural registration ticks */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-4 left-4 h-3.5 w-3.5 rounded-tl-[2px] border-t-2 border-l-2 border-ink/35"
+          className="portrait-corner pointer-events-none absolute top-4 left-4 h-3.5 w-3.5 rounded-tl-[2px] border-t-2 border-l-2 border-ink/35"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-4 right-4 h-3.5 w-3.5 rounded-tr-[2px] border-t-2 border-r-2 border-ink/35"
+          className="portrait-corner pointer-events-none absolute top-4 right-4 h-3.5 w-3.5 rounded-tr-[2px] border-t-2 border-r-2 border-ink/35"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-4 left-4 z-10 h-3.5 w-3.5 rounded-bl-[2px] border-b-2 border-l-2 border-ink/35"
+          className="portrait-corner pointer-events-none absolute bottom-4 left-4 z-10 h-3.5 w-3.5 rounded-bl-[2px] border-b-2 border-l-2 border-ink/35"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-4 bottom-4 z-10 h-3.5 w-3.5 rounded-br-[2px] border-r-2 border-b-2 border-ink/35"
+          className="portrait-corner pointer-events-none absolute right-4 bottom-4 z-10 h-3.5 w-3.5 rounded-br-[2px] border-r-2 border-b-2 border-ink/35"
         />
 
         {/* Unobstructed Transparent Formal Cutout Portrait */}
