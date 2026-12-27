@@ -40,7 +40,7 @@ export function BrandMotion({ variant }: { variant: 'icon' | 'wordmark' }) {
       role={icon ? undefined : 'img'}
       aria-label={icon ? undefined : 'MaChew'}
       className={icon
-        ? 'block aspect-[64/45] w-[60px] shrink-0 brightness-75'
+        ? 'block aspect-[64/45] w-12 shrink-0 brightness-75'
         : 'mx-auto block aspect-[8/3] w-full max-w-80 lg:mx-0 lg:-ml-4'}
     >
       {reduced || fallback || !visible ? (

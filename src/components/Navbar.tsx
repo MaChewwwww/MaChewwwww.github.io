@@ -88,7 +88,7 @@ export const Navbar: React.FC = () => {
             onClick={scrollToTop}
             className="group flex shrink-0 items-center gap-2.5 rounded-xl pr-2 focus:outline-none"
           >
-            <span className="flex size-10 items-center justify-center overflow-hidden rounded-xl border border-black/15 bg-linear-to-br from-[#f0f1f3] via-[#c8cbd0] to-[#a2a6ae] shadow-sm inset-shadow-[0_1px_1px_#ffffff40] dark:from-white dark:via-[#e3e6ec] dark:to-[#a4abb8]">
+            <span className="flex size-8 items-center justify-center overflow-hidden rounded-full border border-black/15 bg-linear-to-br from-[#f0f1f3] via-[#c8cbd0] to-[#a2a6ae] shadow-sm inset-shadow-[0_1px_1px_#ffffff40] dark:from-white dark:via-[#e3e6ec] dark:to-[#a4abb8]">
               <BrandMotion variant="icon" />
             </span>
             <span className="font-display text-sm font-semibold tracking-tight text-ink">
