@@ -1,3 +1,4 @@
+import { PortraitReveal } from './BrandMotion';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -192,10 +193,12 @@ export const HeroSection: React.FC = () => {
             className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
           >
             <div className="flex w-full max-w-[360px] flex-col gap-3 sm:max-w-[430px]">
-              <InteractivePortraitCard
-                imageSrc={profileData.cutoutImage}
-                name={profileData.name}
-              />
+              <PortraitReveal>
+                <InteractivePortraitCard
+                  imageSrc={profileData.cutoutImage}
+                  name={profileData.name}
+                />
+              </PortraitReveal>
 
               <motion.div
                 initial={{ opacity: 0, y: 12 }}

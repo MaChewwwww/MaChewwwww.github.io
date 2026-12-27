@@ -1,3 +1,4 @@
+import { BrandMotion } from './BrandMotion';
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
@@ -87,14 +88,7 @@ export const Navbar: React.FC = () => {
             onClick={scrollToTop}
             className="group flex shrink-0 items-center gap-2.5 rounded-xl pr-2 focus:outline-none"
           >
-            <div className="relative shrink-0">
-              <img
-                src={assetUrl(profileData.studioImage)}
-                alt={profileData.name}
-                className="h-8 w-8 shrink-0 rounded-full border border-border-strong object-cover object-top transition-transform duration-300 group-hover:scale-105"
-              />
-              <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-surface bg-emerald-500" />
-            </div>
+            <BrandMotion variant="icon" />
             <div className="flex flex-col leading-tight">
               <span className="font-display text-sm font-semibold tracking-tight text-ink">
                 MaChew
