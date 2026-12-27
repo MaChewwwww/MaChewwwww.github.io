@@ -88,15 +88,12 @@ export const Navbar: React.FC = () => {
             onClick={scrollToTop}
             className="group flex shrink-0 items-center gap-2.5 rounded-xl pr-2 focus:outline-none"
           >
-            <BrandMotion variant="icon" />
-            <div className="flex flex-col leading-tight">
-              <span className="font-display text-sm font-semibold tracking-tight text-ink">
-                MaChew
-              </span>
-              <span className="hidden font-mono text-[11px] font-medium text-ink-secondary lg:inline">
-                @MaChewwwww
-              </span>
-            </div>
+            <span className="flex size-9 items-center justify-center overflow-hidden rounded-xl border border-border-hairline bg-canvas shadow-xs transition-colors group-hover:border-border-strong">
+              <BrandMotion variant="icon" />
+            </span>
+            <span className="font-display text-sm font-semibold tracking-tight text-ink">
+              MaChew
+            </span>
           </a>
 
           {/* Desktop Dock Links */}

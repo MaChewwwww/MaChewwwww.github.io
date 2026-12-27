@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { useInView } from 'motion/react';
+import { motion, useInView } from 'motion/react';
 import { useTheme } from '../context/useTheme';
 import { assetUrl } from '../lib/utils';
 
@@ -67,16 +67,17 @@ export function PortraitReveal({ children }: { children: React.ReactNode }) {
   const { theme } = useTheme();
   const reduced = useReducedMotion();
   const [showPhoto, setShowPhoto] = useState(false);
+  const [holding, setHolding] = useState(false);
   const [finished, setFinished] = useState(false);
   const flipped = showPhoto || reduced;
 
 
   useEffect(() => {
     if (flipped) return;
-    // Keep the portrait reachable even if playback stalls.
-    const timeout = window.setTimeout(() => setShowPhoto(true), 6500);
+    // Hold the final frame briefly, with a longer safety timeout for stalled video.
+    const timeout = window.setTimeout(() => setShowPhoto(true), holding ? 800 : 7300);
     return () => window.clearTimeout(timeout);
-  }, [flipped, theme]);
+  }, [flipped, holding, theme]);
 
   return (
     <div className="relative [perspective:1200px]">
@@ -90,13 +91,33 @@ export function PortraitReveal({ children }: { children: React.ReactNode }) {
         <div className="absolute inset-0 grid place-items-center overflow-hidden rounded-[1.75rem] border border-border-strong/75 bg-studio-portrait shadow-xl [backface-visibility:hidden]">
           <div className="absolute inset-0 bg-architectural-dots opacity-50" />
           {!reduced && !finished && (
+            <div aria-hidden="true" className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${holding || flipped ? 'opacity-0' : 'opacity-100'}`}>
+              {Array.from({ length: 32 }, (_, i) => (
+                <motion.span
+                  key={i}
+                  className="absolute rounded-full bg-slate-600 shadow-[0_0_5px_currentColor] text-slate-400 dark:bg-slate-100"
+                  style={{
+                    left: `${4 + (i * 37) % 92}%`,
+                    top: `${12 + (i * 53) % 86}%`,
+                    width: 1 + i % 3,
+                    height: 1 + i % 3,
+                  }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: [0, 0.65, 0], y: [0, -36 - i % 5 * 8], x: [0, i % 2 ? 12 : -12] }}
+                  transition={{ duration: 2 + (i % 6) * 0.25, delay: (i % 13) * 0.14, ease: 'easeInOut' }}
+                />
+              ))}
+            </div>
+          )}
+          {!reduced && !finished && (
             <video
               key={theme}
               className="relative w-[92%]"
               aria-label="MaChew"
               src={assetUrl(`brand/link/${theme}/card.webm`)}
               muted playsInline autoPlay
-              onEnded={() => setShowPhoto(true)}
+              onPlay={() => setHolding(false)}
+              onEnded={() => setHolding(true)}
               onError={() => setShowPhoto(true)}
               onLoadedData={({ currentTarget }) => {
                 if (missingAlpha(currentTarget)) return setShowPhoto(true);
