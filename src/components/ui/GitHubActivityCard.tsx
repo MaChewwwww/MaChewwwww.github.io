@@ -16,7 +16,7 @@ interface ContributionApiResponse {
 }
 
 interface GitHubActivityCardProps {
-  portraitReady: boolean;
+  flipStarted: boolean;
   username: string;
   profileUrl: string;
 }
@@ -55,7 +55,7 @@ function getLevelCellClass(level: 0 | 1 | 2 | 3 | 4): string {
  * and high-contrast inverted stat pills.
  */
 export const GitHubActivityCard: React.FC<GitHubActivityCardProps> = ({
-  portraitReady,
+  flipStarted,
   username,
   profileUrl,
 }) => {
@@ -303,7 +303,7 @@ export const GitHubActivityCard: React.FC<GitHubActivityCardProps> = ({
           animate={{ opacity: 1 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="overflow-x-auto pb-1 thin-scrollbar"
-          data-portrait-ready={portraitReady}
+          data-flip-started={flipStarted}
           viewport={{ once: true, amount: 0.35 }}
           data-grid-visible={gridVisible}
           onViewportEnter={() => setGridVisible(true)}

@@ -28,8 +28,8 @@ export function BrandMotion({ variant }: { variant: 'icon' | 'wordmark' }) {
   const visible = useInView(container, { once: true, amount: 0.5 });
   const [fallback, setFallback] = useState(false);
   const icon = variant === 'icon';
-  // The navbar tile uses the opposite background from the page.
-  const surface = icon ? (theme === 'dark' ? 'light' : 'dark') : theme;
+  // Both navbar tiles are light, so use the graphite icon.
+  const surface = icon ? 'light' : theme;
   const base = assetUrl(`brand/link/${surface}/${variant}`);
   const poster = base + '.webp';
 
@@ -40,7 +40,7 @@ export function BrandMotion({ variant }: { variant: 'icon' | 'wordmark' }) {
       role={icon ? undefined : 'img'}
       aria-label={icon ? undefined : 'MaChew'}
       className={icon
-        ? 'block aspect-[64/45] w-12 shrink-0'
+        ? 'block aspect-[64/45] w-[60px] shrink-0 brightness-75'
         : 'mx-auto block aspect-[8/3] w-full max-w-80 lg:mx-0 lg:-ml-4'}
     >
       {reduced || fallback || !visible ? (
@@ -65,9 +65,9 @@ export function BrandMotion({ variant }: { variant: 'icon' | 'wordmark' }) {
   );
 }
 
-export function PortraitReveal({ children, onFlipComplete }: {
+export function PortraitReveal({ children, onFlipStart }: {
   children: React.ReactNode;
-  onFlipComplete: () => void;
+  onFlipStart: () => void;
 }) {
   const { theme } = useTheme();
   const reduced = useReducedMotion();
@@ -88,10 +88,12 @@ export function PortraitReveal({ children, onFlipComplete }: {
     <div className="relative [perspective:1200px]">
       <div
         className="relative transition-transform duration-[850ms] ease-in-out [transform-style:preserve-3d] motion-reduce:transition-none"
+        onTransitionStart={event => {
+          if (event.target === event.currentTarget && flipped) onFlipStart();
+        }}
         onTransitionEnd={event => {
           if (event.target === event.currentTarget && flipped) {
             setFinished(true);
-            onFlipComplete();
           }
         }}
         data-portrait-flip={showPhoto && !reduced ? "active" : undefined}

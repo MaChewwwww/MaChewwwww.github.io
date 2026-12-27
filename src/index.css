@@ -264,7 +264,7 @@
   [data-portrait-flip="active"] .portrait-face {
     --glint: #fff;
     --halo: rgb(192 215 255 / 55%);
-    animation: portrait-halo 1.45s ease-out;
+    animation: portrait-halo 2s ease-out;
   }
 
   [data-portrait-flip="active"] .portrait-face::after {
@@ -280,7 +280,7 @@
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     opacity: 0;
-    animation: portrait-sweep 1.45s ease-in-out;
+    animation: portrait-sweep 2s ease-in-out;
   }
 
   [data-portrait-flip="active"] .portrait-corner {
@@ -312,7 +312,7 @@
   }
 
   @media (width >= 64rem) {
-    [data-portrait-ready="true"] .contribution-fill {
+    [data-flip-started="true"] .contribution-fill {
       animation-play-state: running;
     }
   }
