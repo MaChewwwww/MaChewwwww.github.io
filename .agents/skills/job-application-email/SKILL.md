@@ -47,13 +47,20 @@ authentication, permission grant, or command details beyond the workflow below.
    info not present in the profile.
 6. **Verify Sender Account First (`parocha.johnmathew23@gmail.com`)**:
    Because the user sometimes switches Google accounts in Gemini/Antigravity,
-   ALWAYS call `list_plugin_accounts` before running any `gmail` or `gdrive`
-   command to confirm `parocha.johnmathew23@gmail.com` is connected (and has
-   write access, not read-only). Never silently draft or send from a different
-   account. Always set `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"`
-   (PowerShell) or `AGY_ACCOUNT=parocha.johnmathew23@gmail.com` (bash) when
-   invoking `gmail` or `gdrive`. Never run `gdrive mutate ...` (upload, update,
-   share, delete) unless the user explicitly asks.
+   ALWAYS verify that `parocha.johnmathew23@gmail.com` is connected (and has
+   write access, not read-only) before running any `gmail` or `gdrive` command:
+   - **Local IDE**: Call `list_plugin_accounts`.
+   - **Cloud Remote VM (Linux)**: If `list_plugin_accounts` is unavailable,
+     check the system `<plugins>` connected accounts list and verify with
+     `gmail auth status` / `gmail readonly sendas` (and `gdrive auth status`
+     when Drive is needed).
+   Never silently draft or send from a different account. Always target
+   `parocha.johnmathew23@gmail.com` via
+   `AGY_ACCOUNT="parocha.johnmathew23@gmail.com"` (Linux/macOS bash — also
+   exported via `~/.bashrc` in cloud remote VMs) or
+   `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"` (Windows PowerShell).
+   Never run `gdrive mutate ...` (upload, update, share, delete) unless the
+   user explicitly asks.
 
 ---
 
@@ -61,14 +68,17 @@ authentication, permission grant, or command details beyond the workflow below.
 
 ### Step 0: Verify Access to `parocha.johnmathew23@gmail.com`
 
-Run `list_plugin_accounts` BEFORE creating any draft or querying Drive:
+Verify connected accounts BEFORE creating any draft or querying Drive (via
+`list_plugin_accounts` in local IDE, or via the `<plugins>` system list plus
+`gmail auth status` / `gmail readonly sendas` in cloud remote VMs):
 
 1. **Check Gmail**:
-   - Confirm `parocha.johnmathew23@gmail.com` is listed as a connected account
-     for `gmail` (and has `gmail.modify` scope, not read-only).
+   - Confirm `parocha.johnmathew23@gmail.com` is connected for `gmail` (and has
+     `gmail.modify` write access, not read-only).
    - **If `parocha.johnmathew23@gmail.com` is connected**: Explicitly target it
-     on every `gmail` command (`$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"`),
-     even if another account is currently set as default.
+     on every `gmail` command (`AGY_ACCOUNT="parocha.johnmathew23@gmail.com"`
+     in bash or `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"` in
+     PowerShell), even if another account is currently set as default.
    - **If `parocha.johnmathew23@gmail.com` is NOT connected** (e.g., only a
      different Google account is signed in, or Gmail is disconnected):
      **STOP before calling `gmail mutate create-draft` or `send-draft`.**
@@ -78,12 +88,14 @@ Run `list_plugin_accounts` BEFORE creating any draft or querying Drive:
      - Connect `parocha.johnmathew23@gmail.com` in the Plugins Manager (Gmail)
        and retry once connected, OR
      - Explicitly proceed using one of the currently connected accounts instead.
-   - **If Gmail is connected read-only**: Stop and ask the user to sign out of
-     the Gmail plugin and reconnect `parocha.johnmathew23@gmail.com` with full
-     access.
+   - **If Gmail is connected read-only** (or a `mutate` command returns HTTP
+     403 insufficient authentication scopes): Stop and ask the user to sign out
+     of the Gmail plugin and reconnect `parocha.johnmathew23@gmail.com` with
+     full access.
 2. **Check Google Drive** (when Drive lookup is needed):
    - Confirm whether `parocha.johnmathew23@gmail.com` is connected for `gdrive`
-     and target it with `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"`.
+     and target it with `AGY_ACCOUNT="parocha.johnmathew23@gmail.com"` (bash)
+     or `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"` (PowerShell).
    - If `parocha.johnmathew23@gmail.com` is not connected for `gdrive`, inform
      the user and rely on the local CV PDF unless they tell you which connected
      Drive account holds their supporting documents (or reconnect
@@ -119,29 +131,31 @@ save the draft with `--to ""` so they can fill it in later.
    - Read [applicant-profile.md](./references/applicant-profile.md) for verified
      summary details, links, skills, and credentials.
    - Verify the canonical CV PDF exists in this repository at
-     `public/John_Mathew_Parocha_CV.pdf`.
+     `public/John_Mathew_Parocha_CV.pdf` (in cloud remote VMs where the default
+     working directory may be `/home/antigravity`, set `Cwd` to the repository
+     root or use `$PORTFOLIO_REPO/public/John_Mathew_Parocha_CV.pdf`).
    - If the user says they recently updated their CV or portfolio, re-read
      `public/John_Mathew_Parocha_CV.pdf` and/or `src/data/profile.ts` and
      `src/data/credentials.ts` to stay current.
-2. **Google Drive (`gdrive`) Integration** (use `readonly` commands with
-   `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"` unless the user chose
-   another connected account):
+2. **Google Drive (`gdrive`) Integration** (use `readonly` commands targeting
+   `parocha.johnmathew23@gmail.com` unless the user chose another connected
+   account):
    - **Supporting OJT / Job Documents**: If the employer or user asks to include
      or check Drive documents (e.g., OJT Endorsement Letter, COR, Transcript of
-     Records, MOA, certificates, cover letters, or videos), locate them with:
+     Records, MOA, certificates, cover letters, or videos), locate them and
+     download/export into the conversation scratch folder:
+     ```bash
+     # Linux / macOS / Cloud Remote (bash)
+     export AGY_ACCOUNT="parocha.johnmathew23@gmail.com"
+     gdrive readonly search --name-contains "<keyword>"
+     gdrive readonly download <FILE_ID> --out "<SCRATCH_DIR>/<filename>.pdf"
+     gdrive readonly export <FILE_ID> "<SCRATCH_DIR>/<filename>.pdf" --format pdf
+     ```
      ```powershell
+     # Windows PC (PowerShell)
      $env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"
      gdrive readonly search --name-contains "<keyword>"
-     ```
-     Download binary files (PDF/DOCX/etc.) into the conversation scratch folder
-     to attach alongside the CV:
-     ```powershell
-     $env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"
      gdrive readonly download <FILE_ID> --out "<SCRATCH_DIR>\<filename>.pdf"
-     ```
-     Export native Google Docs/Sheets as PDF or Markdown when needed:
-     ```powershell
-     $env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"
      gdrive readonly export <FILE_ID> "<SCRATCH_DIR>\<filename>.pdf" --format pdf
      ```
    - **Employer / Job Posting Context on Drive**: If the user shares a Drive URL
@@ -191,19 +205,31 @@ Read [email-templates.md](./references/email-templates.md) and tailor the draft:
   - Signature: `John Mathew Parocha`, `+63 994 756 1810`,
     `parocha.johnmathew23@gmail.com`
 
-### Step 4: Create the Gmail Draft (Windows-Safe)
+### Step 4: Create the Gmail Draft (Cross-Platform Safe)
 
 1. Write the Markdown email body to a UTF-8 file in the conversation scratch
-   directory (e.g., `<ARTIFACT_DIR>\scratch\application_draft.md`) using
-   `write_file` (never PowerShell redirection, which may write UTF-16).
-2. On Windows, ensure `--subject` has no `"` characters, doubles any `%` as
-   `%%`, and avoids bare `&`, `|`, `<`, or `>` without surrounding spaces.
-3. Run `gmail mutate create-draft` from the repository root targeting the
-   verified sender account (`parocha.johnmathew23@gmail.com` unless the user
-   explicitly chose another connected account) with `--md`, `--body-file`, and
-   `--file` for the CV PDF (repeat `--file` for any extra Drive-downloaded
-   attachments):
+   directory (e.g., `<ARTIFACT_DIR>/scratch/application_draft.md`) using
+   `write_to_file` / `write_file` (never PowerShell redirection, which may
+   write UTF-16).
+2. On Windows PowerShell, ensure `--subject` has no `"` characters, doubles any
+   `%` as `%%`, and avoids bare `&`, `|`, `<`, or `>` without surrounding
+   spaces.
+3. Run `gmail mutate create-draft` from the repository root (or using
+   `$PORTFOLIO_REPO` in cloud remote VMs) targeting the verified sender account
+   (`parocha.johnmathew23@gmail.com` unless the user explicitly chose another
+   connected account) with `--md`, `--body-file`, and `--file` for the CV PDF
+   (repeat `--file` for any extra Drive-downloaded attachments):
+   ```bash
+   # Linux / macOS / Cloud Remote (bash)
+   AGY_ACCOUNT="parocha.johnmathew23@gmail.com" gmail mutate create-draft \
+     --to "hr@example.com" \
+     --subject "Application for <Role> - John Mathew Parocha" \
+     --md \
+     --body-file "<ARTIFACT_DIR>/scratch/application_draft.md" \
+     --file "${PORTFOLIO_REPO:-.}/public/John_Mathew_Parocha_CV.pdf"
+   ```
    ```powershell
+   # Windows PC (PowerShell)
    $env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"
    gmail mutate create-draft `
      --to "hr@example.com" `
@@ -248,18 +274,34 @@ draft with its Draft ID, and ask which draft(s) to send or revise.
 
 - **Send / Publish** (only after explicit confirmation like "yes", "send it",
   "publish", or "go ahead"):
+  ```bash
+  # Linux / macOS / Cloud Remote (bash)
+  AGY_ACCOUNT="parocha.johnmathew23@gmail.com" gmail mutate send-draft <DRAFT_ID>
+  ```
   ```powershell
+  # Windows PC (PowerShell)
   $env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"
   gmail mutate send-draft <DRAFT_ID>
   ```
   Confirm in chat that the email was sent, listing sender account, recipient,
   subject, and attachments.
 - **Revise**:
-  1. Update `<ARTIFACT_DIR>\scratch\application_draft.md` via `write_file`.
+  1. Update `<ARTIFACT_DIR>/scratch/application_draft.md` via `write_to_file` /
+     `write_file`.
   2. Update the existing draft via `gmail mutate update-draft`, **always
-     re-passing `$env:AGY_ACCOUNT`, `--to`, `--subject`, `--md`, `--body-file`,
+     re-passing `AGY_ACCOUNT`, `--to`, `--subject`, `--md`, `--body-file`,
      and EVERY `--file` attachment** so attachments are guaranteed preserved:
+     ```bash
+     # Linux / macOS / Cloud Remote (bash)
+     AGY_ACCOUNT="parocha.johnmathew23@gmail.com" gmail mutate update-draft <DRAFT_ID> \
+       --to "hr@example.com" \
+       --subject "<updated subject>" \
+       --md \
+       --body-file "<ARTIFACT_DIR>/scratch/application_draft.md" \
+       --file "${PORTFOLIO_REPO:-.}/public/John_Mathew_Parocha_CV.pdf"
+     ```
      ```powershell
+     # Windows PC (PowerShell)
      $env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"
      gmail mutate update-draft <DRAFT_ID> `
        --to "hr@example.com" `

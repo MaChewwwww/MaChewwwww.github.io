@@ -75,11 +75,12 @@ LinkedIn: https://www.linkedin.com/in/john-mathew-parocha-1b78b22b7/
 
 Verify all items before calling `gmail mutate create-draft`:
 
-- [ ] **Sender Account Verified**: Called `list_plugin_accounts`, confirmed
-  `parocha.johnmathew23@gmail.com` is connected with write access (not
-  read-only) — or stopped and obtained explicit user approval to use another
-  connected account — and explicitly set `$env:AGY_ACCOUNT` before running
-  `gmail` / `gdrive`.
+- [ ] **Sender Account Verified**: Confirmed `parocha.johnmathew23@gmail.com`
+  is connected with write access (via `list_plugin_accounts` in local IDE, or
+  `<plugins>` + `gmail auth status` / `gmail readonly sendas` in cloud remote
+  VMs) — or stopped and obtained explicit user approval to use another connected
+  account — and set `AGY_ACCOUNT` (`AGY_ACCOUNT=...` in bash or
+  `$env:AGY_ACCOUNT` in PowerShell) before running `gmail` / `gdrive`.
 - [ ] **Right Track**: Clearly framed for OJT/Internship OR Actual Job based on
   the employer.
 - [ ] **Concise Length**: Body (excluding signature block) is ~90 to 150 words.
@@ -88,11 +89,13 @@ Verify all items before calling `gmail mutate create-draft`:
 - [ ] **CV & Portfolio Pointer**: Explicitly states that comprehensive details
   are in the attached CV and on `https://machewportfolio.vercel.app/`.
 - [ ] **Attachments Verified**: `public/John_Mathew_Parocha_CV.pdf` (plus any
-  requested Drive documents) exists on disk and is passed via `--file`.
+  requested Drive documents) exists on disk (resolved from the repository root
+  or `$PORTFOLIO_REPO`) and is passed via `--file`.
 - [ ] **No Unverified Claims**: No invented OJT hours, start dates, remote-only
   clauses, or technologies absent from the CV/portfolio.
-- [ ] **Windows CLI Safety**: Body saved via `write_file` as UTF-8 Markdown
-  (`--body-file ... --md`); `--subject` free of unescaped `"`, `%`, or bare `&`.
+- [ ] **Cross-Platform CLI Safety**: Body saved via `write_to_file` /
+  `write_file` as UTF-8 Markdown (`--body-file ... --md`); on Windows
+  PowerShell, `--subject` is free of unescaped `"`, `%`, or bare `&`.
 - [ ] **Human Review Gate**: Created as a draft ONLY — shown verbatim in chat
   with Draft ID, followed by an explicit prompt asking whether to send, revise,
   or leave as draft.
