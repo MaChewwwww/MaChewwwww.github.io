@@ -1,0 +1,3 @@
+{
+  "install": "npm ci --no-audit --no-fund && test -s public/John_Mathew_Parocha_CV.pdf && touch \"$HOME/.bashrc\" && (sed -i '/case \\$- in/,/esac/d' \"$HOME/.bashrc\" 2>/dev/null || true) && (grep -qxF 'export AGY_ACCOUNT=\"parocha.johnmathew23@gmail.com\"' \"$HOME/.bashrc\" || echo 'export AGY_ACCOUNT=\"parocha.johnmathew23@gmail.com\"' >> \"$HOME/.bashrc\") && (grep -qxF \"export PORTFOLIO_REPO=\\\"$PWD\\\"\" \"$HOME/.bashrc\" || echo \"export PORTFOLIO_REPO=\\\"$PWD\\\"\" >> \"$HOME/.bashrc\")"
+}
