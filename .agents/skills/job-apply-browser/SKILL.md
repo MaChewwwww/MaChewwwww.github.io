@@ -42,9 +42,16 @@ click **Submit** ONLY after the user explicitly confirms.
 3. **Never Bypass Logins, 2FA, or CAPTCHAs**:
    - If the site requires sign-in (LinkedIn, JobStreet, Kalibrr, Indeed,
      Workday, Google Forms account sign-in), 2FA, or a CAPTCHA / anti-bot
-     challenge, **pause immediately** and ask the user to complete it directly
-     in the visible browser pane, then resume the SAME subagent via
-     `send_message`.
+     challenge, **pause immediately**:
+     - **Local desktop IDE**: Ask the user to complete sign-in or verification
+       directly in the visible browser pane, then re-stage upload files and
+       resume the SAME subagent via `send_message`.
+     - **Cloud remote conversation**: The remote browser preview is view-only
+       (no interactive user takeover). Do NOT ask the user to sign in or solve
+       CAPTCHAs in the browser pane. Report the login or bot-check wall clearly,
+       offer to switch to `job-application-email` if an employer email or public
+       alternate application link is available, or advise completing login-gated
+       portals in a local desktop session.
    - Never pass passwords, OTPs, or secrets into subagent prompts.
    - Never solve, click through, or circumvent CAPTCHAs.
 4. **Zero Fabricated Answers**:
@@ -66,11 +73,14 @@ click **Submit** ONLY after the user explicitly confirms.
 6. **Verify `parocha.johnmathew23@gmail.com` Before Using Google Drive**:
    - If the form requires extra supporting documents stored in Google Drive
      (e.g., OJT Endorsement Letter, COR, Transcript of Records, MOA,
-     certificates), ALWAYS call `list_plugin_accounts` first to confirm
-     `parocha.johnmathew23@gmail.com` is connected (and target it with
-     `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"`). Stop and ask if a
-     different Google account is signed in. Download/export the file directly
-     into `<ARTIFACT_DIR>/browser_sandbox/uploads/<single-segment-filename>`.
+     certificates), confirm `parocha.johnmathew23@gmail.com` is connected first
+     (via `list_plugin_accounts` in local IDE, or via `<plugins>` + `gdrive
+     auth status` in cloud remote VMs) and target it with
+     `AGY_ACCOUNT="parocha.johnmathew23@gmail.com"` (bash) or
+     `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"` (PowerShell). Stop
+     and ask if a different Google account is signed in. Download/export the
+     file directly into
+     `<ARTIFACT_DIR>/browser_sandbox/uploads/<single-segment-filename>`.
    - For formal ID/profile photo fields, use `public/Formal_Picture.png` or
      `public/Formal_Picture_BG.png` staged into `browser_sandbox/uploads/`.
 7. **Verify Against `BROWSER_HOST_FACTS`**:
@@ -90,15 +100,23 @@ click **Submit** ONLY after the user explicitly confirms.
 2. Read [application-field-map.md](./references/application-field-map.md). If
    the user recently updated their CV or portfolio, also re-read
    `public/John_Mathew_Parocha_CV.pdf` and `src/data/profile.ts`.
-3. Stage the CV PDF into the browser upload sandbox (Windows PowerShell):
+3. Stage the CV PDF into the browser upload sandbox from the repository root
+   (or `$PORTFOLIO_REPO` in cloud remote VMs):
+   ```bash
+   # Linux / macOS / Cloud Remote (bash)
+   uploads_dir="<ARTIFACT_DIR>/browser_sandbox/uploads"
+   mkdir -p "$uploads_dir"
+   cp -f "${PORTFOLIO_REPO:-.}/public/John_Mathew_Parocha_CV.pdf" "$uploads_dir/John_Mathew_Parocha_CV.pdf"
+   ```
    ```powershell
+   # Windows PC (PowerShell)
    $uploadsDir = "<ARTIFACT_DIR>\browser_sandbox\uploads"
    New-Item -ItemType Directory -Force -Path $uploadsDir | Out-Null
    Copy-Item -Force "public\John_Mathew_Parocha_CV.pdf" "$uploadsDir\John_Mathew_Parocha_CV.pdf"
    ```
    *(If the user already asked to attach extra local or Drive documents, verify
-   the Google account via `list_plugin_accounts` first, download/copy them into
-   `$uploadsDir` with clean single-segment filenames too.)*
+   `parocha.johnmathew23@gmail.com` is connected first, then download/copy them
+   into `browser_sandbox/uploads/` with clean single-segment filenames too.)*
 
 ### Step 2: Launch `browser` Subagent to Navigate & Fill Up to Review
 
@@ -128,8 +146,9 @@ Invoke `invoke_subagent` with:
        parent can re-stage `John_Mathew_Parocha_CV.pdf` into
        `browser_sandbox/uploads/` (because cross-domain navigation wipes
        `uploads/`).
-     - **If login, 2FA, or CAPTCHA appears**: stop immediately and report what
-       the user needs to complete in the browser pane.
+     - **If login, 2FA, or CAPTCHA appears**: stop immediately and report the
+       exact gate (login wall, 2FA, or verification check) and whether an
+       alternate public apply link or employer email is visible on the page.
      - Fill all known standard fields and concise open-ended fields (2 to 4
        sentences, no project name-dropping unless explicitly asked by the form,
        pointing to the attached CV and `https://machewportfolio.vercel.app/`).
@@ -150,15 +169,22 @@ Stop calling tools and wait for the browser subagent to finish.
 
 - **Email-only posting**: Inform the user and offer to draft the email with the
   `job-application-email` skill.
-- **Cross-domain redirect**: Re-run the `Copy-Item` staging command into
-  `<ARTIFACT_DIR>\browser_sandbox\uploads\John_Mathew_Parocha_CV.pdf`, then
+- **Cross-domain redirect**: Re-run the staging copy command (`cp -f` in bash
+  or `Copy-Item` in PowerShell) into
+  `<ARTIFACT_DIR>/browser_sandbox/uploads/John_Mathew_Parocha_CV.pdf`, then
   call `send_message` on the SAME `conversationId` to upload the CV and finish
   filling up to the pre-submit review.
-- **Login / CAPTCHA**: Ask the user in plain language to complete sign-in or
-  verification in the browser pane. When they say they're done, re-stage
-  `John_Mathew_Parocha_CV.pdf` (and any extra files) into
-  `browser_sandbox/uploads/` and call `send_message` on the SAME
-  `conversationId` to continue.
+- **Login / CAPTCHA**:
+  - **Local desktop IDE**: Ask the user in plain language to complete sign-in
+    or verification in the browser pane. When they say they're done, re-stage
+    `John_Mathew_Parocha_CV.pdf` (and any extra files) into
+    `browser_sandbox/uploads/` and call `send_message` on the SAME
+    `conversationId` to continue.
+  - **Cloud remote conversation**: Explain clearly that interactive browser
+    sign-in and CAPTCHA completion are not available in remote conversations.
+    Offer to switch to `job-application-email` if an employer email exists, use
+    a public external application URL if available, or complete the portal in a
+    local desktop session.
 - **Missing required questions or extra documents**: Present the exact unanswered
   questions (and options) to the user in chat. Once they reply (and after
   staging any requested Drive/local files into `browser_sandbox/uploads/`),

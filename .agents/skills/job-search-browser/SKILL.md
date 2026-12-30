@@ -29,9 +29,16 @@ applications).
    scraping scripts to bypass job sites.
 2. **Never Bypass Logins, Paywalls, or CAPTCHAs**:
    - If a platform requires sign-in, 2FA, or shows a CAPTCHA / anti-bot check,
-     STOP on that site. Tell the user in plain language and let them sign in or
-     complete verification in the visible browser pane, then resume the same
-     subagent via `send_message` (or skip that platform if the user prefers).
+     STOP on that site:
+     - **Local desktop IDE**: Tell the user in plain language so they can sign
+       in or complete verification in the visible browser pane, then resume the
+       same subagent via `send_message` (or skip that platform if they prefer).
+     - **Cloud remote conversation**: The remote browser preview is view-only
+       (no interactive user takeover). Do NOT ask the user to sign in or solve
+       CAPTCHAs in the browser pane. Skip the gated site, report clearly which
+       platform required login or verification (so the user can check it in a
+       local desktop session if needed), and return verified results from the
+       public platforms that succeeded.
    - Never pass passwords, secrets, or credentials to the browser subagent.
 3. **Verify Every Result Against `BROWSER_HOST_FACTS`**:
    - Only present real postings observed in the browser during the current run.
@@ -48,10 +55,13 @@ applications).
    from this skill. Present the shortlist first and wait for the user to choose
    which listing(s) to apply to.
 6. **Account Check Before Any Optional Drive/Sheets Export**: If the user asks
-   to log or export the shortlist to Google Drive or Google Sheets, first run
-   `list_plugin_accounts` and confirm `parocha.johnmathew23@gmail.com` is
-   connected (setting `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"`).
-   Stop and ask before writing to any other Google account.
+   to log or export the shortlist to Google Drive or Google Sheets, first
+   confirm `parocha.johnmathew23@gmail.com` is connected (via
+   `list_plugin_accounts` in local IDE, or via `<plugins>` + `gdrive auth
+   status` in cloud remote VMs) and target it with
+   `AGY_ACCOUNT="parocha.johnmathew23@gmail.com"` (bash) or
+   `$env:AGY_ACCOUNT = "parocha.johnmathew23@gmail.com"` (PowerShell). Stop and
+   ask before writing to any other Google account.
 
 ---
 
@@ -69,7 +79,10 @@ are missing):
 - **Target Platforms**: Use the platforms the user named, or pick 2 to 4 strong
   defaults from [platforms-and-queries.md](./references/platforms-and-queries.md)
   (for example: JobStreet PH, Indeed PH, Kalibrr, LinkedIn Jobs, or Prosple PH
-  for OJT; Wellfound / OnlineJobs.ph for remote/startup jobs).
+  for OJT; Wellfound / OnlineJobs.ph for remote/startup jobs). In **cloud
+  remote conversations**, prioritize public-browsing platforms (`JobStreet PH`,
+  `Prosple PH`, `Kalibrr`, `OnlineJobs.ph`, `Bossjob PH`, public company career
+  sites) over login-required platforms (`Wellfound`, auth-walled `LinkedIn`).
 - **Filters**:
   - Work setup & location (default from portfolio: Philippines — Remote or
     Hybrid, Metro Manila / Quezon City / Rizal; adjust if the user requests
@@ -117,12 +130,15 @@ platform URLs, query combinations, and login/anti-bot notes.
 ### Step 3: Handle Login or Verification Pauses
 
 - If a subagent pauses due to sign-in or CAPTCHA:
-  - Inform the user in plain language which site needs sign-in or human
-    verification in the browser pane.
-  - Once the user completes it, resume that exact subagent via `send_message`
-    using its `conversationId`.
-  - If the user prefers to skip that site, summarize the results from the other
-    platforms that succeeded.
+  - **Local desktop IDE**: Inform the user in plain language which site needs
+    sign-in or human verification in the browser pane. Once completed, resume
+    that exact subagent via `send_message` using its `conversationId`, or skip
+    that site if the user prefers.
+  - **Cloud remote conversation**: Do NOT ask the user to sign in or solve
+    CAPTCHAs in the browser pane (the remote preview is view-only). Skip that
+    platform, summarize verified results from the public platforms that
+    succeeded, and note which gated platform(s) can be checked in a local
+    desktop session.
 - Leave completed or paused `browser` subagents idle (do not kill them unless
   asked); only reuse a subagent via `send_message` for close follow-ups on the
   same platform search.
