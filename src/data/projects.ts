@@ -26,6 +26,7 @@ export interface Project {
   features: string[];
   challenges: string[];
   liveDemo?: string;
+  promotionalVideo?: string;
   github?: string;
   showLiveDemo?: boolean;
   showGithub?: boolean;
@@ -77,6 +78,7 @@ export const projectsData: Project[] = [
       'Isolated Multi-Environment Docker Deployment: Configured separate local, staging, and production Docker Compose stacks managing standalone Next.js, PostgreSQL 17, RustFS, and mail/HTTPS ingress cleanly.',
     ],
     liveDemo: 'https://gfmic.org/',
+    promotionalVideo: 'https://drive.google.com/drive/folders/1TsyEvVizMm3m7xyNkNY_4puHDzE1211V?usp=sharing',
     github: 'https://github.com/SRG-13th-Gen/GFMIC_REGISTRATION',
     showLiveDemo: true,
     showGithub: false,
@@ -129,9 +131,8 @@ export const projectsData: Project[] = [
       'End-to-End Automated Verification: Paired Vitest unit and disposable-database tests with Playwright browser smoke tests on protected PRs before deployment.',
     ],
     liveDemo: 'https://flordegraceschoolinc.com/',
-    github: 'https://github.com/SRG-13th-Gen/FGS_Website',
     showLiveDemo: true,
-    showGithub: true,
+    showGithub: false,
   },
   {
     id: 'prism',

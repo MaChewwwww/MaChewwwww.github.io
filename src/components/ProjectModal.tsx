@@ -261,16 +261,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       </span>
                     )}
 
-                    {project.showGithub && project.github && (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong/70 bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
-                      >
-                        <span>Source Code</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                    {[
+                      { label: 'Promotional Video', href: project.promotionalVideo },
+                      { label: 'Source Code', href: project.showGithub && project.github },
+                    ].map(({ label, href }) =>
+                      href ? (
+                        <a
+                          key={label}
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-border-strong/70 bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
+                        >
+                          <span>{label}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      ) : null
                     )}
                   </div>
                 </div>
